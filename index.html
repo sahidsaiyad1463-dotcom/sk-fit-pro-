@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>SK FIT PRO</title>
+<style>
+:root{--bg:#101114;--panel:#1b1d22;--panel2:#24272e;--red:#ef4444;--muted:#a6a9b1;--white:#f7f7f8;--green:#49c486;--line:#343740}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:86px}
+header{padding:18px 16px 12px;background:#15161a;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:var(--red);display:grid;place-items:center;font-size:23px;font-weight:900;color:white}
+h1{font-size:20px;letter-spacing:1.2px;margin:0} .tag{font-size:10px;color:var(--muted);letter-spacing:1.3px}
+main{max-width:760px;margin:auto;padding:14px}
+h2{font-size:18px;margin:8px 0 12px}.sub{color:var(--muted);font-size:12px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#17181c;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px max(8px,env(safe-area-inset-bottom));z-index:10}
+.tabs button{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 2px;min-width:0}.tabs button b{display:block;font-size:19px;margin-bottom:2px}.tabs button.active{color:var(--red)}
+.page{display:none}.page.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:var(--panel2);border-radius:13px;padding:12px;min-width:0}.metric .k{font-size:11px;color:var(--muted);letter-spacing:.6px}.metric .v{font-size:21px;font-weight:800;margin:5px 0}.metric small{color:var(--muted)}
+.progress{height:7px;background:#41444c;border-radius:10px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:var(--red);width:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.row.wrap{flex-wrap:wrap}
+button,.btn{border:0;border-radius:10px;background:var(--red);color:white;padding:11px 13px;font-weight:700;font-size:13px;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--white)}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+button.danger{background:#662626}
+input,select,textarea{width:100%;background:#111216;color:var(--white);border:1px solid #3a3d45;border-radius:10px;padding:11px;margin:5px 0 10px;font:inherit}
+label{font-size:12px;color:#c4c6cc;display:block}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.full{grid-column:1/-1}
+.listitem{background:var(--panel2);padding:11px;border-radius:12px;margin:8px 0}
+.listitem strong{display:block}.listitem small{color:var(--muted)}
+.pill{background:#3a2022;color:#ffaaaa;padding:4px 8px;border-radius:20px;font-size:11px}
+.check{width:20px;height:20px;accent-color:var(--red)}
+.big{font-size:29px;font-weight:850}.red{color:var(--red)}.green{color:var(--green)}
+.empty{color:var(--muted);text-align:center;padding:18px 5px}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+h3{font-size:14px;margin:2px 0 8px}
+
+.food-search{display:flex;gap:7px}.food-search input{flex:1;min-width:0}.food-results{max-height:300px;overflow:auto}
+.food-result{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel2);padding:10px;border-radius:11px;margin:7px 0}
+.food-result small{display:block;color:var(--muted);font-size:11px}.food-result button{white-space:nowrap;padding:9px}
+.source{font-size:10px;color:#f6c36b}.portion-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.portion-row button{padding:7px 10px}
+
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">SK</div><div><h1>SK FIT PRO</h1><div class="tag">TRAIN SMART · EAT RIGHT · STAY CONSISTENT</div></div></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="row"><div><h2>Today's Dashboard</h2><div class="sub" id="todayLabel"></div></div><span class="pill">PERSONAL</span></div>
+ <div class="card"><div class="row"><div><div class="sub">CALORIES CONSUMED</div><div class="big"><span id="homeCal">0</span><small class="sub"> / <span id="goalCal">2200</span> kcal</small></div></div><div class="red" style="font-size:27px">🔥</div></div><div class="progress"><i id="calBar"></i></div><div class="sub" id="remaining">2200 kcal remaining</div></div>
+ <div class="grid">
+  <div class="metric"><div class="k">PROTEIN</div><div class="v" id="homeProtein">0 g</div><small id="proteinGoal">Target 150 g</small><div class="progress"><i id="proteinBar"></i></div></div>
+  <div class="metric"><div class="k">CARBS</div><div class="v" id="homeCarbs">0 g</div><small id="carbsGoal">Target 250 g</small><div class="progress"><i id="carbsBar"></i></div></div>
+  <div class="metric"><div class="k">FAT</div><div class="v" id="homeFat">0 g</div><small id="fatGoal">Target 67 g</small><div class="progress"><i id="fatBar"></i></div></div>
+  <div class="metric"><div class="k">FIBER</div><div class="v" id="homeFiber">0 g</div><small id="fiberGoal">Target 30 g</small><div class="progress"><i id="fiberBar"></i></div></div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="sub">WATER TODAY</div><div class="big"><span id="homeWater">0</span><small class="sub"> / <span id="goalWater">2500</span> ml</small></div><button style="width:100%;margin-top:8px" onclick="addWater(250)">+ 250 ml</button></div>
+  <div class="card"><div class="sub">WORKOUT COMPLETION</div><div class="big" id="homeWorkout">0%</div><div class="sub" id="workoutCount">0 of 0 exercises done</div></div>
+ </div>
+ <div class="card"><div class="row"><h3>Today's food</h3><button onclick="showPage('diet')">+ Add food</button></div><div id="homeFood" class="sub">No food logged yet.</div></div>
+ <div class="card"><div class="row"><h3>Today's workout</h3><button onclick="showPage('workout')">Open workout</button></div><div id="homeWorkoutList" class="sub">No workout logged yet.</div></div>
+</section>
+
+<section id="workout" class="page">
+ <h2>Workout Tracker</h2><div class="sub">Record each exercise, set, weight and reps.</div>
+ <div class="card"><h3>Add workout entry</h3>
+  <label>Date</label><input type="date" id="wDate">
+  <label>Exercise name</label><input id="wName" placeholder="e.g. Lat Pulldown">
+  <label>Exercise photo (optional)</label><input type="file" id="wPhoto" accept="image/*">
+  <div class="formgrid"><div><label>Set number</label><input id="wSet" type="number" min="1" value="1"></div><div><label>Weight (kg)</label><input id="wWeight" type="number" min="0" step=".5" placeholder="30"></div><div><label>Reps</label><input id="wReps" type="number" min="0" placeholder="12"></div><div><label>Completed?</label><select id="wDone"><option value="yes">Yes</option><option value="no">Not yet</option></select></div></div>
+  <button onclick="addWorkout()">Save workout</button>
+ </div>
+ <div class="row"><h3>Workout history</h3><input style="width:auto;margin:0" type="date" id="wFilter" onchange="renderWorkout()"></div><div id="workoutList"></div>
+</section>
+
+<section id="diet" class="page">
+ <h2>Food & Nutrition</h2><div class="sub">Enter nutrition values from the food label or a trusted food database.</div>
+ <div class="card"><h3>🔎 Search food database</h3>
+  <div class="food-search"><input id="foodSearch" placeholder="Search: roti, biryani, banana, oil..." oninput="searchLocalFoods()"><button onclick="searchOnlineFoods()">Online</button></div>
+  <div class="sub">Search local Indian foods instantly. Tap Online for packaged products from Open Food Facts (internet required).</div>
+  <div id="foodResults" class="food-results"></div>
+  <div id="onlineStatus" class="sub"></div>
+ </div>
+ <div class="card" id="selectedFoodCard" style="display:none"><div class="row"><h3 id="selectedFoodName">Selected food</h3><span class="pill" id="selectedFoodSource">Database</span></div>
+  <div class="formgrid"><div><label>Quantity (grams)</label><input id="selectedGrams" type="number" min="1" value="100" oninput="updateSelectedNutrition()"></div><div><label>Serving shortcut</label><select id="servingSelect" onchange="applyServing()"><option value="100">100 g</option><option value="50">50 g</option><option value="150">150 g</option><option value="200">200 g</option><option value="250">250 g</option><option value="14">1 tbsp oil (~14 g)</option><option value="5">1 tsp (~5 g)</option></select></div></div>
+  <div class="grid" id="selectedNutrition"></div>
+  <button style="width:100%;margin-top:10px" onclick="addSelectedFood()">Add to food diary</button>
+ </div>
+ <div class="card"><h3>Add food consumed</h3>
+  <label>Date</label><input type="date" id="fDate">
+  <label>Food name</label><input id="fName" placeholder="e.g. 2 boiled eggs">
+  <div class="formgrid"><div><label>Quantity / serving</label><input id="fQty" placeholder="2 eggs / 150 g"></div><div><label>Calories (kcal)</label><input id="fCal" type="number" min="0" placeholder="150"></div><div><label>Protein (g)</label><input id="fProtein" type="number" min="0" step=".1" placeholder="12"></div><div><label>Carbs (g)</label><input id="fCarbs" type="number" min="0" step=".1" placeholder="1"></div><div><label>Fat (g)</label><input id="fFat" type="number" min="0" step=".1" placeholder="10"></div><div><label>Fiber (g)</label><input id="fFiber" type="number" min="0" step=".1" placeholder="0"></div></div>
+  <button onclick="addFood()">Save food</button>
+ </div>
+ <div class="card"><div class="row"><h3>Food log</h3><span class="pill" id="foodTotal">0 kcal</span></div><div id="foodList"></div></div>
+</section>
+
+<section id="water" class="page">
+ <h2>Water Intake</h2><div class="card"><div class="sub">WATER CONSUMED TODAY</div><div class="big"><span id="waterBig">0</span> ml</div><div class="progress"><i id="waterBar"></i></div><div class="sub" id="waterRemain">Target 2500 ml</div><div class="row wrap" style="margin-top:14px"><button onclick="addWater(150)">+150 ml</button><button onclick="addWater(250)">+250 ml</button><button onclick="addWater(500)">+500 ml</button><button class="secondary" onclick="undoWater()">Undo</button></div></div>
+ <div class="card"><h3>Water history today</h3><div id="waterList"></div></div>
+</section>
+
+<section id="progress" class="page">
+ <h2>Progress & Settings</h2>
+ <div class="card"><h3>Daily targets</h3><div class="formgrid">
+  <div><label>Calories (kcal)</label><input id="gCal" type="number"></div><div><label>Protein (g)</label><input id="gProtein" type="number"></div><div><label>Carbs (g)</label><input id="gCarbs" type="number"></div><div><label>Fat (g)</label><input id="gFat" type="number"></div><div><label>Fiber (g)</label><input id="gFiber" type="number"></div><div><label>Water (ml)</label><input id="gWater" type="number"></div></div><button onclick="saveGoals()">Save targets</button><p class="note">Targets shown initially are examples, not medical or personalized recommendations. Set goals appropriate to you.</p></div>
+ <div class="card"><h3>Weight log</h3><label>Date</label><input type="date" id="bDate"><label>Weight (kg)</label><input type="number" id="bWeight" step=".1" placeholder="e.g. 95.5"><button onclick="addWeight()">Save weight</button><div id="weightList"></div></div>
+ <div class="card"><h3>Daily reminders</h3><p class="note">Notifications can work while this app is open and permission is granted. Browser-based reminders are not guaranteed after the browser is closed or Android suspends it.</p><button onclick="enableNotifications()">Enable notifications</button><div class="formgrid" style="margin-top:10px"><div><label>Water reminder interval (minutes)</label><input id="rWater" type="number" value="60"></div><div><label>Meal reminder time</label><input id="rMeal" type="time" value="13:00"></div></div><button class="secondary" onclick="saveReminders()">Save reminder settings</button><div class="sub" id="notifyStatus"></div></div>
+ <div class="card"><h3>Backup & privacy</h3><p class="note">Your records are stored in this browser on this device. Clearing browser data, uninstalling the browser or changing phones may erase them. Export backups regularly. Do not share backup files.</p><div class="row wrap"><button onclick="exportData()">Export backup</button><label class="btn secondary" style="display:inline-block">Import backup<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label></div><button class="danger" style="margin-top:10px" onclick="clearToday()">Clear today's logs</button></div>
+</section>
+</main>
+<nav class="tabs">
+ <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
+ <button data-page="workout" onclick="showPage('workout')"><b>🏋</b>Workout</button>
+ <button data-page="diet" onclick="showPage('diet')"><b>🍎</b>Diet</button>
+ <button data-page="water" onclick="showPage('water')"><b>💧</b>Water</button>
+ <button data-page="progress" onclick="showPage('progress')"><b>▥</b>Progress</button>
+</nav>
+<script>
+const KEY='skfitpro_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const defaults={goals:{cal:2200,protein:150,carbs:250,fat:67,fiber:30,water:2500},foods:[],workouts:[],waters:[],weights:[],reminders:{water:60,meal:'13:00'}};
+let db=load();
+function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function num(id){return Math.max(0,Number(document.getElementById(id).value)||0)}
+function val(id){return document.getElementById(id).value.trim()}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dayFoods(){return db.foods.filter(x=>x.date===today())}
+function dayWorkouts(){return db.workouts.filter(x=>x.date===today())}
+function totals(){return dayFoods().reduce((a,x)=>{['cal','protein','carbs','fat','fiber'].forEach(k=>a[k]+=Number(x[k])||0);return a},{cal:0,protein:0,carbs:0,fat:0,fiber:0})}
+function pct(v,g){return Math.min(100,g?Math.round(v/g*100):0)}
+function setBar(id,v,g){document.getElementById(id).style.width=pct(v,g)+'%'}
+function renderHome(){
+ const t=totals(),g=db.goals,w=dayWorkouts(),done=w.filter(x=>x.done).length,water=db.waters.filter(x=>x.date===today()).reduce((a,x)=>a+x.ml,0);
+ document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('homeCal').textContent=Math.round(t.cal);document.getElementById('goalCal').textContent=g.cal;document.getElementById('remaining').textContent=Math.max(0,g.cal-t.cal)+' kcal remaining';
+ setBar('calBar',t.cal,g.cal);
+ [['Protein','protein'],['Carbs','carbs'],['Fat','fat'],['Fiber','fiber']].forEach(([n,k])=>{document.getElementById('home'+n).textContent=(Math.round(t[k]*10)/10)+' g';document.getElementById(k+'Goal').textContent='Target '+g[k]+' g';setBar(k+'Bar',t[k],g[k])});
+ document.getElementById('homeWater').textContent=water;document.getElementById('goalWater').textContent=g.water;document.getElementById('homeWorkout').textContent=(w.length?Math.round(done/w.length*100):0)+'%';document.getElementById('workoutCount').textContent=done+' of '+w.length+' entries done';
+ document.getElementById('homeFood').innerHTML=dayFoods().length?dayFoods().map(x=>esc(x.name)+' ('+x.cal+' kcal)').join('<br>'):'No food logged yet.';
+ document.getElementById('homeWorkoutList').innerHTML=w.length?w.map(x=>(x.done?'✓ ':'○ ')+esc(x.name)+' · '+x.weight+'kg × '+x.reps).join('<br>'):'No workout logged yet.';
+}
+function addWorkout(){if(!val('wName'))return alert('Enter exercise name');const file=document.getElementById('wPhoto').files[0];const item={id:Date.now(),date:val('wDate')||today(),name:val('wName'),set:num('wSet'),weight:num('wWeight'),reps:num('wReps'),done:val('wDone')==='yes',photo:''};if(file){if(file.size>900000)return alert('Choose a photo smaller than 900 KB for local storage.');const r=new FileReader();r.onload=()=>{item.photo=r.result;db.workouts.unshift(item);save();clearWorkout()};r.readAsDataURL(file)}else{db.workouts.unshift(item);save();clearWorkout()}}
+function clearWorkout(){['wName','wWeight','wReps'].forEach(x=>document.getElementById(x).value='');document.getElementById('wPhoto').value='';}
+function renderWorkout(){const filter=val('wFilter');const a=db.workouts.filter(x=>!filter||x.date===filter);document.getElementById('workoutList').innerHTML=a.length?a.map(x=>`<div class="listitem row"><div style="display:flex;gap:10px;align-items:center;min-width:0">${x.photo?`<img src="${x.photo}" style="width:54px;height:54px;object-fit:cover;border-radius:9px">`:''}<div><strong>${esc(x.name)} <span class="pill">${x.done?'Done':'Pending'}</span></strong><small>${x.date} · Set ${x.set} · ${x.weight} kg × ${x.reps} reps</small></div></div><button class="secondary" onclick="toggleWorkout(${x.id})">✓</button></div>`).join(''):'<div class="empty">No workout records yet.</div>'}
+function toggleWorkout(id){const x=db.workouts.find(x=>x.id===id);if(x)x.done=!x.done;save()}
+
+// Approximate generic foods per 100 g (kcal, protein, carbs, fat, fibre).
+// Values vary by recipe, cooking method and brand; use package labels when available.
+const FOOD_DB=[
+["Whole wheat roti","Indian staples",297,9.8,52,7.5,8.0],
+["Plain chapati","Indian staples",297,9.8,52,7.5,8.0],
+["Paratha plain","Indian staples",320,7.0,45,12,4.5],
+["Aloo paratha","Indian meals",260,6,38,9,4],
+["Cooked white rice","Indian staples",130,2.7,28.2,0.3,0.4],
+["Cooked brown rice","Indian staples",123,2.7,25.6,1,1.8],
+["Jeera rice","Indian meals",160,3.2,27,4.2,0.8],
+["Chicken biryani","Indian meals",180,9,22,6,1.0],
+["Veg biryani","Indian meals",150,3.5,25,4,2.5],
+["Mutton biryani","Indian meals",210,10,22,9,1],
+["Dal tadka","Indian meals",อต,0,0,0,0],
+["Cooked dal","Indian meals",116,7.5,20,0.4,7.9],
+["Chole","Indian meals",164,8.9,27.4,2.6,7.6],
+["Rajma curry","Indian meals",140,8.5,22,2.5,6.5],
+["Paneer","Dairy",265,18.3,1.2,20.8,0],
+["Paneer butter masala","Indian meals",220,8,12,16,2],
+["Chicken breast cooked","Meat & eggs",165,31,0,3.6,0],
+["Chicken curry","Indian meals",160,15,5,9,1],
+["Boiled egg","Meat & eggs",155,13,1.1,11,0],
+["Egg white","Meat & eggs",52,10.9,0.7,0.2,0],
+["Whole milk","Dairy",61,3.2,4.8,3.3,0],
+["Curd plain","Dairy",61,3.5,4.7,3.3,0],
+["Greek yogurt plain","Dairy",97,9,3.9,5,0],
+["Banana","Fruit",89,1.1,22.8,0.3,2.6],
+["Apple with skin","Fruit",52,0.3,13.8,0.2,2.4],
+["Orange","Fruit",47,0.9,11.8,0.1,2.4],
+["Mango","Fruit",60,0.8,15,0.4,1.6],
+["Papaya","Fruit",43,0.5,10.8,0.3,1.7],
+["Guava","Fruit",68,2.6,14.3,1,5.4],
+["Watermelon","Fruit",30,0.6,7.6,0.2,0.4],
+["Grapes","Fruit",69,0.7,18.1,0.2,0.9],
+["Cucumber","Vegetables",15,0.7,3.6,0.1,0.5],
+["Tomato","Vegetables",18,0.9,3.9,0.2,1.2],
+["Potato boiled","Vegetables",87,1.9,20.1,0.1,1.8],
+["Mixed vegetable sabzi","Indian meals",100,3,12,4.5,3],
+["Spinach cooked","Vegetables",23,3,3.8,0.3,2.4],
+["Broccoli","Vegetables",34,2.8,6.6,0.4,2.6],
+["Oats dry","Grains",389,16.9,66.3,6.9,10.6],
+["Brown bread","Grains",247,13,41,4.2,7],
+["White bread","Grains",266,8.9,49,3.2,2.7],
+["Peanut butter","Spreads",588,25,20,50,6],
+["Almonds","Nuts",579,21.2,21.6,49.9,12.5],
+["Peanuts","Nuts",567,25.8,16.1,49.2,8.5],
+["Walnuts","Nuts",654,15.2,13.7,65.2,6.7],
+["Olive oil","Oil & fats",884,0,0,100,0],
+["Sunflower oil","Oil & fats",884,0,0,100,0],
+["Groundnut oil","Oil & fats",884,0,0,100,0],
+["Mustard oil","Oil & fats",884,0,0,100,0],
+["Ghee","Oil & fats",900,0,0,100,0],
+["Butter","Oil & fats",717,0.9,0.1,81.1,0],
+["Sugar","Other",387,0,100,0,0],
+["Honey","Other",304,0.3,82.4,0,0.2],
+["Coca-Cola regular","Drinks",42,0,10.6,0,0],
+["Sprite regular","Drinks",40,0,10.1,0,0],
+["Orange juice","Drinks",45,0.7,10.4,0.2,0.2],
+["Tea with milk and sugar","Drinks",45,1.5,6,1.5,0],
+["Black coffee no sugar","Drinks",2,0.3,0,0,0],
+["Chocolate cake","Desserts",371,5.3,50,17,2.3],
+["Vanilla cake","Desserts",350,5,53,14,0.8],
+["Chocolate ice cream","Desserts",216,3.8,28.2,11,1.2],
+["Plain biscuit","Snacks",450,7,72,14,2],
+["Potato chips","Snacks",536,7,53,35,4.8],
+["Samosa vegetable","Snacks",262,5,30,14,3],
+["French fries","Snacks",312,3.4,41,15,3.8],
+["Pizza cheese","Fast food",266,11,33,10,2.3],
+["Burger chicken","Fast food",250,13,25,11,1.5]
+];
+// Correct a few recipe-dependent entries with explicit approximate values.
+FOOD_DB.find(x=>x[0]==="Dal tadka").splice(2,5,120,6,15,3.5,4);
+FOOD_DB.find(x=>x[0]==="Tea with milk and sugar").splice(2,5,45,1.5,6,1.5,0);
+FOOD_DB.find(x=>x[0]==="Vanilla cake").splice(2,5,350,5,53,14,0.8);
+let selectedFood=null;
+function searchLocalFoods(){
+ const q=(val('foodSearch')||'').toLowerCase();
+ const matches=FOOD_DB.filter(x=>!q||(x[0]+' '+x[1]).toLowerCase().includes(q)).slice(0,35);
+ document.getElementById('foodResults').innerHTML=matches.length?matches.map((x,i)=>`<div class="food-result"><div><strong>${esc(x[0])}</strong><small>${esc(x[1])} · ${x[2]} kcal / 100g</small></div><button onclick="selectLocalFood(${FOOD_DB.indexOf(x)})">Select</button></div>`).join(''):'<div class="empty">No local match. Try Online search.</div>';
+}
+function selectLocalFood(i){const x=FOOD_DB[i];selectedFood={name:x[0],source:'Approx. local',cal:x[2],protein:x[3],carbs:x[4],fat:x[5],fiber:x[6]};showSelectedFood()}
+function showSelectedFood(){if(!selectedFood)return;document.getElementById('selectedFoodCard').style.display='block';document.getElementById('selectedFoodName').textContent=selectedFood.name;document.getElementById('selectedFoodSource').textContent=selectedFood.source;document.getElementById('selectedGrams').value=100;document.getElementById('servingSelect').value='100';updateSelectedNutrition();document.getElementById('selectedFoodCard').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function applyServing(){document.getElementById('selectedGrams').value=document.getElementById('servingSelect').value;updateSelectedNutrition()}
+function updateSelectedNutrition(){if(!selectedFood)return;const g=Math.max(0,Number(val('selectedGrams'))||0)/100;const names=[['Calories','cal','kcal'],['Protein','protein','g'],['Carbs','carbs','g'],['Fat','fat','g'],['Fiber','fiber','g']];document.getElementById('selectedNutrition').innerHTML=names.map(([n,k,u])=>`<div class="metric"><div class="k">${n.toUpperCase()}</div><div class="v">${(selectedFood[k]*g).toFixed(k==='cal'?0:1)} <small>${u}</small></div></div>`).join('')}
+function addSelectedFood(){if(!selectedFood)return;const g=Math.max(1,Number(val('selectedGrams'))||100)/100;db.foods.unshift({id:Date.now(),date:today(),name:selectedFood.name,qty:(g*100).toFixed(0)+' g',cal:+(selectedFood.cal*g).toFixed(1),protein:+(selectedFood.protein*g).toFixed(1),carbs:+(selectedFood.carbs*g).toFixed(1),fat:+(selectedFood.fat*g).toFixed(1),fiber:+(selectedFood.fiber*g).toFixed(1),source:selectedFood.source});save();alert("Food added to today’s diary");document.getElementById('selectedFoodCard').style.display='none';selectedFood=null}
+async function searchOnlineFoods(){
+ const q=val('foodSearch');if(!q)return alert('Type a food or product name first');
+ const status=document.getElementById('onlineStatus');status.textContent='Searching Open Food Facts…';
+ try{
+  const url='https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=15&fields=product_name,brands,nutriments,serving_size,code';
+  const res=await fetch(url,{headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('Search unavailable');
+  const data=await res.json();const products=(data.products||[]).filter(p=>p.product_name&&p.nutriments);
+  document.getElementById('foodResults').innerHTML=products.length?products.map((p,i)=>{window.offProducts=window.offProducts||[];const ix=window.offProducts.push(p)-1;const n=p.nutriments;return `<div class="food-result"><div><strong>${esc(p.product_name)}</strong><small>${esc(p.brands||'Brand not listed')} · ${n['energy-kcal_100g']??'?'} kcal / 100g</small></div><button onclick="selectOnlineFood(${ix})">Select</button></div>`}).join(''):'<div class="empty">No nutrition-labelled products found. Try another spelling or use local food search.</div>';
+  status.textContent='Open Food Facts results. Product information is community-contributed; check the label.';
+ }catch(e){status.textContent='Online search failed. Check internet and try again. Local database still works.'}
+}
+function selectOnlineFood(i){const p=window.offProducts[i],n=p.nutriments||{};selectedFood={name:p.product_name,source:'Open Food Facts',cal:Number(n['energy-kcal_100g']??(Number(n['energy_100g'])/4.184))||0,protein:Number(n.proteins_100g)||0,carbs:Number(n.carbohydrates_100g)||0,fat:Number(n.fat_100g)||0,fiber:Number(n.fiber_100g)||0};showSelectedFood()}
+
+function addFood(){if(!val('fName'))return alert('Enter food name');db.foods.unshift({id:Date.now(),date:val('fDate')||today(),name:val('fName'),qty:val('fQty'),cal:num('fCal'),protein:num('fProtein'),carbs:num('fCarbs'),fat:num('fFat'),fiber:num('fFiber')});save();['fName','fQty','fCal','fProtein','fCarbs','fFat','fFiber'].forEach(x=>document.getElementById(x).value='')}
+function renderDiet(){const a=dayFoods();document.getElementById('foodTotal').textContent=Math.round(totals().cal)+' kcal';document.getElementById('foodList').innerHTML=a.length?a.map(x=>`<div class="listitem row"><div><strong>${esc(x.name)}</strong><small>${esc(x.qty)} · ${x.cal} kcal · P ${x.protein}g · C ${x.carbs}g · F ${x.fat}g · Fiber ${x.fiber}g</small></div><button class="danger" onclick="deleteFood(${x.id})">×</button></div>`).join(''):'<div class="empty">No food added today.</div>'}
+function deleteFood(id){db.foods=db.foods.filter(x=>x.id!==id);save()}
+function addWater(ml){db.waters.push({id:Date.now(),date:today(),ml,time:new Date().toLocaleTimeString()});save()}
+function undoWater(){const i=db.waters.map(x=>x.date).lastIndexOf(today());if(i>=0)db.waters.splice(i,1);save()}
+function renderWater(){const a=db.waters.filter(x=>x.date===today()),sum=a.reduce((n,x)=>n+x.ml,0);document.getElementById('waterBig').textContent=sum;document.getElementById('waterRemain').textContent=Math.max(0,db.goals.water-sum)+' ml remaining · Target '+db.goals.water+' ml';setBar('waterBar',sum,db.goals.water);document.getElementById('waterList').innerHTML=a.length?a.slice().reverse().map(x=>`<div class="listitem row"><span>${x.time}</span><strong>${x.ml} ml</strong></div>`).join(''):'<div class="empty">No water logged yet.</div>'}
+function addWeight(){const w=num('bWeight');if(!w)return alert('Enter your weight');db.weights.unshift({date:val('bDate')||today(),kg:w});save();document.getElementById('bWeight').value=''}
+function renderProgress(){const g=db.goals;[['gCal','cal'],['gProtein','protein'],['gCarbs','carbs'],['gFat','fat'],['gFiber','fiber'],['gWater','water']].forEach(([id,k])=>document.getElementById(id).value=g[k]);document.getElementById('weightList').innerHTML=db.weights.length?db.weights.map(x=>`<div class="listitem row"><span>${x.date}</span><strong>${x.kg} kg</strong></div>`).join(''):'<div class="empty">No weight records yet.</div>';document.getElementById('rWater').value=db.reminders.water;document.getElementById('rMeal').value=db.reminders.meal}
+function saveGoals(){db.goals={cal:num('gCal'),protein:num('gProtein'),carbs:num('gCarbs'),fat:num('gFat'),fiber:num('gFiber'),water:num('gWater')};save();alert('Targets saved')}
+function saveReminders(){db.reminders={water:Math.max(15,num('rWater')),meal:val('rMeal')||'13:00'};save();startReminders();alert('Reminder settings saved. Keep this app open for browser reminders.')}
+async function enableNotifications(){if(!('Notification'in window)){alert('Notifications are not supported in this browser.');return}const p=await Notification.requestPermission();document.getElementById('notifyStatus').textContent='Notification permission: '+p;if(p==='granted'){new Notification('SK FIT PRO',{body:'Notifications enabled. Keep app open for reminders.'});startReminders()}}
+let reminderTimer=null,lastMealDate='';
+function startReminders(){if(reminderTimer)clearInterval(reminderTimer);if(!('Notification'in window)||Notification.permission!=='granted')return;let lastWater=Date.now();reminderTimer=setInterval(()=>{const now=new Date();const mins=db.reminders.water;if(Date.now()-lastWater>=mins*60000){new Notification('SK FIT PRO – Water',{body:'Time to drink water and log your intake.'});lastWater=Date.now()}const hm=now.toTimeString().slice(0,5);if(hm===db.reminders.meal&&lastMealDate!==today()){new Notification('SK FIT PRO – Meal time',{body:'Log your meal and nutrition.'});lastMealDate=today()}},30000)}
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SK_FIT_PRO_backup_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.goals||!Array.isArray(x.foods)||!Array.isArray(x.workouts))throw 0;db={...structuredClone(defaults),...x};save();alert('Backup restored')}catch(err){alert('Invalid backup file')}};r.readAsText(f)}
+function clearToday(){if(!confirm("Delete today's food, workout and water records? Weight history and targets will remain."))return;db.foods=db.foods.filter(x=>x.date!==today());db.workouts=db.workouts.filter(x=>x.date!==today());db.waters=db.waters.filter(x=>x.date!==today());save()}
+function renderAll(){renderHome();renderWorkout();renderDiet();renderWater();renderProgress()}
+['wDate','fDate','bDate'].forEach(id=>document.getElementById(id).value=today());
+renderAll();
+searchLocalFoods();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
