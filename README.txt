@@ -1,44 +1,17 @@
-SK FIT PRO - VERSION 4
+SK FIT PRO — Version 4.3
 
-What's new:
-- Interactive front/back muscle explorer with drag rotation and front/back controls.
-- Muscle group selection linked to the existing exercise guide library and add-to-workout flow.
-- Food search with food thumbnails, nutrition per 100 g, quantity shortcuts, and meal categories.
-- Expanded starter food database with Indian meals, staples, fruits, vegetables, dairy, oils, snacks and more.
-- Meals & Recipes page with breakfast, lunch, dinner and snacks filters.
-- 12 recipe cards with ingredient quantities, measured oil, cooking steps and approximate nutrition.
-- About page: Created by Sahid Saiyad (no photo).
-- Service worker cache bumped to v4.
+Included:
+- Athletic human anatomy viewer using Open Anatomy 3D male model (CC BY 4.0), with skin overlay and named muscle meshes.
+- 360-degree orbit, front/back/side views, fit-to-square framing, zoom-in-only range, muscle callout leader line and exercise link.
+- Existing exercise library retained; each major group has at least 10 varied exercises (different angles/equipment/movement patterns).
+- Full-day diet planner: Weight Loss, Maintenance, Weight Gain, Cutting and Lean Gaining; calorie input; Home Food, High Protein, and Oats+Whey styles; meal-wise macros; ingredients and cooking steps; water guide; add-to-diary.
+- 12 local recipe photos generated specifically for the matching recipe cards; no random image-search photos.
+- Existing local app storage key skfitpro_v1 retained.
 
-Important notes:
-- Existing localStorage key is unchanged to preserve existing records. Export a backup before updating as a precaution.
-- Food values and recipe nutrition are estimates per 100 g or per serving and vary by recipe, brand and cooking method. Use package labels where available.
-- Food/recipe photos are loaded from Unsplash over the internet; they may not show offline.
-- Open Food Facts online product search needs internet.
-- Muscle explorer is an interactive illustrated front/back map with drag rotation, not a medical-grade 3D anatomical model. The muscle buttons open matching exercise groups.
-- Existing browser reminders still are not guaranteed when the app is closed.
+IMPORTANT
+- The 3D GLB is loaded from jsDelivr, with unpkg fallback, so the first model download requires internet. Browser cache may help later loads. This package has not been tested on the user's phone; verify actual model rendering after deployment.
+- Diet macros, water guidance and recipes are estimates, not medical nutrition prescriptions. Calories should be set based on individual maintenance needs; whey is optional.
+- Open Anatomy 3D model attribution: Open Anatomy 3D (Mervin R07), models CC BY 4.0, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP), and MakeHuman (CC0). https://github.com/MervinR07/open-anatomy-3d
+- The model is for education and visualization, not diagnosis.
 
-Upload the CONTENTS of this folder to the GitHub repository root and replace files with matching names. Do not upload the enclosing folder or ZIP file.
-
-
-Version 4.1 Real 3D anatomy: uses the Écorché GLB model by Charleeh, licensed CC BY-SA 4.0. The 3D model is streamed from jsDelivr on first load, so internet is required. Drag to rotate, pinch to zoom, tap a muscle mesh, and switch superficial/deep/all layers. Educational use only, not medical advice.
-
-
-VERSION 4.2 UPDATE
-- Fixed Three.js module resolution using an import map (the controls/loaders import the bare 'three' module).
-- Added 10 distinct exercise variations to each selectable group: Chest, Back, Shoulders, Biceps, Triceps, Legs and Core. Existing exercises are retained.
-- Recipe cards now request dish-specific food imagery by recipe name/search phrase instead of reusing broad generic food photos. Image search requires an internet connection.
-- Service worker cache version updated to v4-2.
-
-IMPORTANT 3D MODEL NOTE
-The anatomical GLB is still hosted remotely on jsDelivr and requires internet on first load. This package corrects the browser module-resolution problem that can prevent the 3D viewer from starting. Actual loading speed also depends on the phone, browser, network and CDN availability.
-
-
-VERSION 4.2 UPDATE
-- Fixed Three.js module resolution using an import map (the controls/loaders import the bare 'three' module).
-- Added 10 distinct exercise variations to each selectable group: Chest, Back, Shoulders, Biceps, Triceps, Legs and Core. Existing exercises are retained.
-- Recipe cards now request dish-specific food imagery by recipe name/search phrase instead of reusing broad generic food photos. Image search requires an internet connection.
-- Service worker cache version updated to v4-2.
-
-IMPORTANT 3D MODEL NOTE
-The anatomical GLB is still hosted remotely on jsDelivr and requires internet on first load. This package corrects the browser module-resolution problem that can prevent the 3D viewer from starting. Actual loading speed also depends on the phone, browser, network and CDN availability.
+Upload all extracted files and folders to the root of the existing GitHub Pages repository, replacing same-name files. Keep your existing app installed; do not clear browser storage. Export a data backup before updates as a precaution.
