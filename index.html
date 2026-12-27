@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>SK FIT PRO</title>
 <style>
 :root{--bg:#101114;--panel:#1b1d22;--panel2:#24272e;--red:#ef4444;--muted:#a6a9b1;--white:#f7f7f8;--green:#49c486;--line:#343740}
@@ -47,6 +47,21 @@ h3{font-size:14px;margin:2px 0 8px}
 .food-result small{display:block;color:var(--muted);font-size:11px}.food-result button{white-space:nowrap;padding:9px}
 .source{font-size:10px;color:#f6c36b}.portion-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.portion-row button{padding:7px 10px}
 
+
+.exercise-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.exercise-card{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0}
+.exercise-card summary{font-weight:800;cursor:pointer;list-style:none}
+.exercise-card summary::-webkit-details-marker{display:none}
+.exercise-card summary:after{content:'＋';float:right;color:var(--red)}
+.exercise-card[open] summary:after{content:'−'}
+.exercise-meta{font-size:11px;color:var(--muted);margin:6px 0 10px}
+.exercise-card h4{font-size:12px;color:#ffaaaa;margin:12px 0 4px}
+.exercise-card p,.exercise-card li{font-size:12px;line-height:1.5;color:#e5e5e7}
+.exercise-card ul{padding-left:18px;margin:5px 0}
+.exercise-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.exercise-actions a{display:inline-block;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:#fff;font-size:12px}
+@media(max-width:380px){.exercise-tools{grid-template-columns:1fr}}
+
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
@@ -72,6 +87,16 @@ h3{font-size:14px;margin:2px 0 8px}
 
 <section id="workout" class="page">
  <h2>Workout Tracker</h2><div class="sub">Record each exercise, set, weight and reps.</div>
+ <div class="card">
+  <div class="row"><h3>Exercise Library · सही Form सीखें</h3><span class="pill">GUIDE</span></div>
+  <p class="note">Exercise चुनो और उसका सही तरीका, शरीर की Position, साँस लेने का तरीका और आम गलतियाँ पढ़ो। हर Exercise को Workout में जोड़ भी सकते हो।</p>
+  <input id="exerciseSearch" placeholder="Search: chest press, lat pulldown, squat..." oninput="renderExerciseLibrary()">
+  <select id="exerciseCategory" onchange="renderExerciseLibrary()">
+   <option value="All">All muscle groups</option><option>Chest</option><option>Back</option><option>Shoulders</option><option>Biceps</option><option>Triceps</option><option>Legs</option><option>Core</option>
+  </select>
+  <div id="exerciseLibrary"></div>
+ </div>
+
  <div class="card"><h3>Add workout entry</h3>
   <label>Date</label><input type="date" id="wDate">
   <label>Exercise name</label><input id="wName" placeholder="e.g. Lat Pulldown">
@@ -151,6 +176,50 @@ function renderHome(){
  document.getElementById('homeFood').innerHTML=dayFoods().length?dayFoods().map(x=>esc(x.name)+' ('+x.cal+' kcal)').join('<br>'):'No food logged yet.';
  document.getElementById('homeWorkoutList').innerHTML=w.length?w.map(x=>(x.done?'✓ ':'○ ')+esc(x.name)+' · '+x.weight+'kg × '+x.reps).join('<br>'):'No workout logged yet.';
 }
+
+const EXERCISES = [
+ {name:"Push-up",group:"Chest",level:"Beginner",equipment:"Bodyweight",setup:"हाथ कंधों से थोड़ा चौड़े रखें। शरीर सिर से एड़ी तक सीधी लाइन में रखें और पेट कसें।",steps:["कोहनियाँ मोड़कर छाती को धीरे-धीरे जमीन की ओर लाएँ।","छाती जमीन से थोड़ी ऊपर रुकें; कमर नीचे न लटकाएँ।","हथेलियों से जमीन को धकेलकर ऊपर आएँ।"],breath:"नीचे जाते समय साँस अंदर लें; ऊपर धकेलते समय साँस बाहर छोड़ें।",mistakes:["कमर को नीचे लटकाना या कूल्हे बहुत ऊपर करना।","कोहनियाँ बिल्कुल बाहर 90° पर फैलाना।","आधा Reps करना या झटके लगाना."]},
+ {name:"Dumbbell Bench Press",group:"Chest",level:"Beginner",equipment:"Bench + dumbbells",setup:"बेंच पर सिर, कंधे और कूल्हे टिकाएँ। पैर जमीन पर रखें। Dumbbells छाती के दोनों ओर रखें।",steps:["कलाई सीधी रखते हुए Dumbbells को छाती के ऊपर उठाएँ।","धीरे नीचे लाएँ; कोहनियाँ धड़ से लगभग 30–60° पर रहें।","बिना Dumbbells टकराए नियंत्रित तरीके से ऊपर धकेलें।"],breath:"नीचे लेते समय साँस अंदर; ऊपर धकेलते समय बाहर।",mistakes:["कलाई पीछे मोड़ना।","बहुत गहराई तक दर्द के साथ नीचे जाना।","कमर को जरूरत से ज्यादा arch करना."]},
+ {name:"Machine Chest Press",group:"Chest",level:"Beginner",equipment:"Chest press machine",setup:"Seat ऐसा रखें कि Handles मध्य छाती के सामने हों। पीठ और सिर पैड पर टिके रहें।",steps:["Handles पकड़कर कंधे नीचे और पीछे रखें।","धीरे आगे धकेलें; कोहनियाँ पूरी तरह जोर से lock न करें।","नियंत्रण से शुरुआती स्थिति में लौटें।"],breath:"धकेलते समय साँस बाहर; लौटते समय अंदर।",mistakes:["कंधे कानों की तरफ उठाना।","वजन को झटके से छोड़ना।","Seat बहुत ऊँची या नीची रखना."]},
+ {name:"Lat Pulldown",group:"Back",level:"Beginner",equipment:"Cable machine",setup:"जाँघों को pads के नीचे लॉक करें। छाती हल्की ऊपर, पीठ neutral और पकड़ shoulder-width से थोड़ी चौड़ी।",steps:["कंधों को नीचे खींचकर movement शुरू करें।","Bar को ऊपरी छाती की तरफ लाएँ; गर्दन के पीछे न खींचें।","धीरे हाथ ऊपर जाने दें, कंधों को नियंत्रित रखें।"],breath:"Bar नीचे खींचते समय साँस बाहर; ऊपर छोड़ते समय अंदर।",mistakes:["पीछे बहुत ज्यादा झुकना।","Bar को गर्दन के पीछे खींचना।","झटके या शरीर का momentum इस्तेमाल करना."]},
+ {name:"Seated Cable Row",group:"Back",level:"Beginner",equipment:"Cable row machine",setup:"पैर footplate पर रखें, घुटने हल्के मुड़े हों, छाती खुली और रीढ़ neutral।",steps:["कंधे नीचे रखते हुए Handle को नाभि/कमर की ओर खींचें।","कंधे के blades को हल्का पास लाएँ।","हाथ आगे छोड़ें और पीठ को गोल न करें।"],breath:"खींचते समय साँस बाहर; आगे लौटते समय अंदर।",mistakes:["धड़ को आगे-पीछे झुलाना।","कंधे कानों तक उठाना।","पीठ गोल करना."]},
+ {name:"One-arm Dumbbell Row",group:"Back",level:"Beginner",equipment:"Dumbbell + bench",setup:"एक हाथ और एक घुटना बेंच पर रखें। पीठ सपाट और गर्दन neutral रखें।",steps:["Dumbbell को कूल्हे की दिशा में खींचें।","कोहनी शरीर के पास रखें; कंधा कान से दूर।","धीरे नीचे करें, धड़ को न घुमाएँ।"],breath:"खींचते समय बाहर; नीचे करते समय अंदर।",mistakes:["धड़ घुमाना।","Dumbbell को कंधे की तरफ खींचना।","पीठ गोल करना."]},
+ {name:"Seated Reverse Fly",group:"Shoulders",level:"Beginner",equipment:"Reverse fly machine",setup:"Seat और handles ऐसे सेट करें कि हाथ shoulder height के आसपास हों। छाती pad से लगी रहे।",steps:["हाथों को बाहर और पीछे खोलें।","कंधों के पीछे के हिस्से पर ध्यान दें।","धीरे वापस लाएँ, वजन को टकराने न दें।"],breath:"खोलते समय साँस बाहर; लौटते समय अंदर।",mistakes:["बहुत भारी वजन लेना।","कंधे उचकाना।","कोहनी को जरूरत से ज्यादा मोड़ना."]},
+ {name:"Dumbbell Shoulder Press",group:"Shoulders",level:"Intermediate",equipment:"Dumbbells + bench",setup:"पीठ supported रखें, पैर जमीन पर। Dumbbells कान/कंधे के पास और कलाई सीधी।",steps:["Dumbbells को सिर के ऊपर नियंत्रित तरीके से press करें।","पसलियाँ बाहर न निकालें और कमर neutral रखें।","धीरे वापस shoulder level पर लाएँ।"],breath:"ऊपर press करते समय साँस बाहर; नीचे लाते समय अंदर।",mistakes:["कमर को बहुत arch करना।","Dumbbells को आपस में टकराना।","दर्द के बावजूद बहुत नीचे लाना."]},
+ {name:"Lateral Raise",group:"Shoulders",level:"Beginner",equipment:"Light dumbbells",setup:"सीधे खड़े हों, कोहनी हल्की मुड़ी और Dumbbells जाँघों के पास।",steps:["हाथों को साइड में उठाकर लगभग shoulder height तक लाएँ।","कलाई neutral रखें और कंधे नीचे।","धीरे नीचे लाएँ; झटका न दें।"],breath:"ऊपर उठाते समय बाहर; नीचे करते समय अंदर।",mistakes:["शरीर झुलाना।","बहुत भारी वजन लेना।","हाथ shoulder level से बहुत ऊपर उठाना."]},
+ {name:"Dumbbell Biceps Curl",group:"Biceps",level:"Beginner",equipment:"Dumbbells",setup:"सीधे खड़े हों, कोहनियाँ धड़ के पास और हथेलियाँ आगे।",steps:["कोहनियाँ स्थिर रखकर Dumbbells ऊपर curl करें।","ऊपर बाइसेप्स को squeeze करें।","धीरे लगभग पूरी तरह नीचे करें।"],breath:"ऊपर curl करते समय बाहर; नीचे करते समय अंदर।",mistakes:["कमर से झटका देना।","कोहनियाँ आगे ले जाना।","नीचे का हिस्सा जल्दी छोड़ना."]},
+ {name:"Hammer Curl",group:"Biceps",level:"Beginner",equipment:"Dumbbells",setup:"हथेलियाँ एक-दूसरे की तरफ रखें; कोहनियाँ धड़ के पास।",steps:["Neutral grip बनाए रखते हुए Dumbbells ऊपर लाएँ।","ऊपर रुकें और नियंत्रण से नीचे करें।","दोनों बाजुओं को बिना झटके चलाएँ।"],breath:"ऊपर बाहर; नीचे अंदर।",mistakes:["कलाई मोड़ना।","शरीर झुलाना।","कोहनी आगे खींचना."]},
+ {name:"Cable Biceps Curl",group:"Biceps",level:"Beginner",equipment:"Cable machine",setup:"Cable नीचे सेट करें, कोहनियाँ शरीर के पास और कंधे relaxed।",steps:["Handle को कंधों की ओर curl करें।","कोहनियाँ स्थिर रखें।","धीरे नीचे लौटें और cable का तनाव बनाए रखें।"],breath:"खींचते समय बाहर; लौटते समय अंदर।",mistakes:["कोहनियाँ आगे करना।","पीछे झुककर वजन खींचना।","कलाई मोड़ना."]},
+ {name:"Rope Triceps Pushdown",group:"Triceps",level:"Beginner",equipment:"Cable + rope",setup:"Cable ऊपर रखें। कोहनियाँ धड़ के पास, कंधे नीचे और छाती neutral।",steps:["कोहनियाँ स्थिर रखते हुए rope नीचे दबाएँ।","नीचे rope के सिरों को हल्का अलग करें।","धीरे कोहनियाँ मोड़कर शुरुआती स्थिति में लौटें।"],breath:"नीचे दबाते समय बाहर; ऊपर लौटते समय अंदर।",mistakes:["कोहनियाँ आगे-पीछे करना।","धड़ से वजन दबाना।","कंधे उचकाना."]},
+ {name:"Overhead Triceps Extension",group:"Triceps",level:"Intermediate",equipment:"Cable or dumbbell",setup:"पेट कसें, कोहनियाँ सिर के पास और पसलियाँ नीचे रखें।",steps:["कोहनियाँ मोड़कर हाथों को सिर के पीछे नियंत्रित नीचे करें।","ऊपरी बाजुओं को स्थिर रखते हुए हाथ ऊपर सीधा करें।","कमर को arch किए बिना दोहराएँ।"],breath:"हाथ सीधा करते समय बाहर; मोड़ते समय अंदर।",mistakes:["कोहनियाँ बहुत फैलाना।","कमर arch करना।","दर्द के साथ बहुत गहरा stretch करना."]},
+ {name:"Bodyweight Squat",group:"Legs",level:"Beginner",equipment:"Bodyweight",setup:"पैर लगभग shoulder-width, पंजे हल्के बाहर, छाती खुली और पेट कसें।",steps:["कूल्हों को पीछे और नीचे ले जाएँ।","घुटने पंजों की दिशा में रखें; एड़ी जमीन पर।","जितनी गहराई तक पीठ neutral और दर्द-मुक्त रहे, वहाँ से ऊपर आएँ।"],breath:"नीचे जाते समय अंदर; ऊपर आते समय बाहर।",mistakes:["घुटनों को अंदर गिराना।","एड़ी उठाना।","पीठ गोल करना या नीचे bounce करना."]},
+ {name:"Leg Press",group:"Legs",level:"Beginner",equipment:"Leg press machine",setup:"पीठ और कूल्हे pad पर टिके हों। पैर platform पर shoulder-width।",steps:["Safety unlock करें और platform नियंत्रित नीचे लाएँ।","घुटने आरामदायक range तक मोड़ें; कमर pad से न उठे।","एड़ी से धकेलें; घुटनों को जोर से lock न करें।"],breath:"नीचे लाते समय अंदर; धकेलते समय बाहर।",mistakes:["घुटने अंदर गिराना।","बहुत नीचे जाकर कूल्हे उठाना।","घुटनों को जोर से lock करना."]},
+ {name:"Romanian Deadlift",group:"Legs",level:"Intermediate",equipment:"Dumbbells or barbell",setup:"पैर hip-width, घुटने हल्के मुड़े, वजन जाँघों के सामने और पीठ neutral।",steps:["कूल्हों को पीछे धकेलें; वजन पैरों के करीब नीचे जाए।","Hamstrings में stretch महसूस होने तक नीचे जाएँ।","कूल्हे आगे लाकर सीधे खड़े हों; पीठ से खींचकर न उठें।"],breath:"नीचे hinge करते समय अंदर; ऊपर आते समय बाहर।",mistakes:["पीठ गोल करना।","घुटनों को squat की तरह बहुत मोड़ना।","वजन शरीर से दूर रखना."]},
+ {name:"Standing Calf Raise",group:"Legs",level:"Beginner",equipment:"Bodyweight or machine",setup:"पैर hip-width, पंजे platform पर और एड़ियाँ नीचे जाने की जगह रखें।",steps:["एड़ियों को नीचे नियंत्रित करें।","पंजों से दबाकर एड़ियाँ ऊपर उठाएँ।","ऊपर छोटा pause, फिर धीरे नीचे।"],breath:"ऊपर उठते समय बाहर; नीचे आते समय अंदर।",mistakes:["उछलना।","आधा range करना।","टखनों को बाहर/अंदर गिराना."]},
+ {name:"Plank",group:"Core",level:"Beginner",equipment:"Bodyweight",setup:"कोहनियाँ कंधों के नीचे, पैर पीछे और शरीर सीधी लाइन में। पेट और glutes कसें।",steps:["सिर neutral रखें और जमीन की ओर देखें।","पसलियाँ नीचे और कूल्हे न बहुत ऊपर, न नीचे।","साफ form टूटने से पहले रुकें।"],breath:"साँस रोकें नहीं; धीरे-धीरे सामान्य साँस लेते रहें।",mistakes:["कमर नीचे लटकाना।","कूल्हे बहुत ऊपर करना।","साँस रोकना."]},
+ {name:"Dead Bug",group:"Core",level:"Beginner",equipment:"Mat",setup:"पीठ के बल लेटें, हाथ ऊपर, घुटने 90°। कमर को आराम से mat के पास रखें।",steps:["एक हाथ और विपरीत पैर धीरे नीचे बढ़ाएँ।","कमर को arch होने से रोकें।","वापस आएँ और दूसरी तरफ दोहराएँ।"],breath:"हाथ-पैर दूर करते समय साँस बाहर; वापस आते समय अंदर।",mistakes:["कमर को arch होने देना।","बहुत तेज चलना।","गर्दन में तनाव लेना."]},
+ {name:"Glute Bridge",group:"Legs",level:"Beginner",equipment:"Mat",setup:"पीठ के बल लेटें, घुटने मुड़े, पैर hip-width और एड़ियाँ कूल्हों के पास।",steps:["पेट हल्का कसें और एड़ियों से जमीन दबाएँ।","कूल्हे ऊपर उठाएँ जब तक कंधे-कूल्हे-घुटने लगभग सीध में हों।","ऊपर कमर को जरूरत से ज्यादा arch न करें; धीरे नीचे आएँ।"],breath:"ऊपर उठते समय बाहर; नीचे आते समय अंदर।",mistakes:["कमर को ज्यादा arch करना।","घुटने अंदर गिराना।","पैर बहुत दूर रखना."]}
+];
+function renderExerciseLibrary(){
+ const q=(document.getElementById('exerciseSearch')?.value||'').toLowerCase().trim();
+ const group=document.getElementById('exerciseCategory')?.value||'All';
+ const list=EXERCISES.map((e,i)=>({...e,i})).filter(e=>(group==='All'||e.group===group)&&(e.name+' '+e.group+' '+e.equipment).toLowerCase().includes(q));
+ const root=document.getElementById('exerciseLibrary'); if(!root)return;
+ root.innerHTML=list.length?list.map(e=>`<details class="exercise-card"><summary>${esc(e.name)} <span class="pill">${esc(e.group)}</span></summary>
+ <div class="exercise-meta">${esc(e.level)} · ${esc(e.equipment)}</div>
+ <h4>1. Starting position · शुरुआत</h4><p>${esc(e.setup)}</p>
+ <h4>2. How to do · कैसे करें</h4><ul>${e.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h4>3. Breathing · साँस</h4><p>${esc(e.breath)}</p>
+ <h4>4. Common mistakes · गलतियाँ</h4><ul>${e.mistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <div class="exercise-actions"><button onclick="useLibraryExercise(${e.i})">Add to workout</button><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.name+' proper form tutorial')}">Watch demo search ↗</a></div></details>`).join(''):'<div class="empty">No exercise found. Try another name or choose All.</div>';
+}
+function useLibraryExercise(i){
+ const e=EXERCISES[i]; if(!e)return;
+ document.getElementById('wName').value=e.name;
+ document.getElementById('wName').scrollIntoView({behavior:'smooth',block:'center'});
+ alert(e.name+' selected. अब Sets, Weight और Reps भरकर Save workout दबाएँ।');
+}
+
 function addWorkout(){if(!val('wName'))return alert('Enter exercise name');const file=document.getElementById('wPhoto').files[0];const item={id:Date.now(),date:val('wDate')||today(),name:val('wName'),set:num('wSet'),weight:num('wWeight'),reps:num('wReps'),done:val('wDone')==='yes',photo:''};if(file){if(file.size>900000)return alert('Choose a photo smaller than 900 KB for local storage.');const r=new FileReader();r.onload=()=>{item.photo=r.result;db.workouts.unshift(item);save();clearWorkout()};r.readAsDataURL(file)}else{db.workouts.unshift(item);save();clearWorkout()}}
 function clearWorkout(){['wName','wWeight','wReps'].forEach(x=>document.getElementById(x).value='');document.getElementById('wPhoto').value='';}
 function renderWorkout(){const filter=val('wFilter');const a=db.workouts.filter(x=>!filter||x.date===filter);document.getElementById('workoutList').innerHTML=a.length?a.map(x=>`<div class="listitem row"><div style="display:flex;gap:10px;align-items:center;min-width:0">${x.photo?`<img src="${x.photo}" style="width:54px;height:54px;object-fit:cover;border-radius:9px">`:''}<div><strong>${esc(x.name)} <span class="pill">${x.done?'Done':'Pending'}</span></strong><small>${x.date} · Set ${x.set} · ${x.weight} kg × ${x.reps} reps</small></div></div><button class="secondary" onclick="toggleWorkout(${x.id})">✓</button></div>`).join(''):'<div class="empty">No workout records yet.</div>'}
@@ -169,7 +238,7 @@ const FOOD_DB=[
 ["Chicken biryani","Indian meals",180,9,22,6,1.0],
 ["Veg biryani","Indian meals",150,3.5,25,4,2.5],
 ["Mutton biryani","Indian meals",210,10,22,9,1],
-["Dal tadka","Indian meals",อต,0,0,0,0],
+["Dal tadka","Indian meals",120,6,15,3.5,4],
 ["Cooked dal","Indian meals",116,7.5,20,0.4,7.9],
 ["Chole","Indian meals",164,8.9,27.4,2.6,7.6],
 ["Rajma curry","Indian meals",140,8.5,22,2.5,6.5],
@@ -274,6 +343,7 @@ function renderAll(){renderHome();renderWorkout();renderDiet();renderWater();ren
 ['wDate','fDate','bDate'].forEach(id=>document.getElementById(id).value=today());
 renderAll();
 searchLocalFoods();
+renderExerciseLibrary();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
 </body></html>

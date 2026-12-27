@@ -2,7 +2,7 @@
   "id": "./",
   "name": "SK FIT PRO",
   "short_name": "SK FIT PRO",
-  "description": "Personal fitness, workout, nutrition and water tracker",
+  "description": "Personal fitness, nutrition and exercise form guide",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
