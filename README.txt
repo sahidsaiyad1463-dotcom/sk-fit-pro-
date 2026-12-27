@@ -1,29 +1,24 @@
-SK FIT PRO v2 - Installable PWA package
+SK FIT PRO - VERSION 4
 
-FILES
-- index.html: app
-- manifest.webmanifest: install metadata
-- sw.js: offline app-shell cache
-- icon-192.png and icon-512.png: app icons
+What's new:
+- Interactive front/back muscle explorer with drag rotation and front/back controls.
+- Muscle group selection linked to the existing exercise guide library and add-to-workout flow.
+- Food search with food thumbnails, nutrition per 100 g, quantity shortcuts, and meal categories.
+- Expanded starter food database with Indian meals, staples, fruits, vegetables, dairy, oils, snacks and more.
+- Meals & Recipes page with breakfast, lunch, dinner and snacks filters.
+- 12 recipe cards with ingredient quantities, measured oil, cooking steps and approximate nutrition.
+- About page: Created by Sahid Saiyad (no photo).
+- Service worker cache bumped to v4.
 
-IMPORTANT
-1. This is a Progressive Web App (PWA), not a signed native APK.
-2. To install as an app on Android, host these files on an HTTPS static host.
-3. Food search has an offline built-in sample Indian-food database. Generic cooked foods are estimates and vary by recipe/portion.
-4. Online branded-product search uses Open Food Facts and requires internet. Product data is community-contributed; verify package labels.
-5. User logs are stored in browser localStorage on the device. Export backups regularly. Clearing browser storage can erase data.
-6. Browser reminders currently work only while the app page is active and notifications are permitted. This build does not guarantee alarms when Android/browser is closed or force-stopped.
-7. Do not put private personal data in the public hosting repository. The repository contains app code only; food/workout logs stay in the browser on the device.
+Important notes:
+- Existing localStorage key is unchanged to preserve existing records. Export a backup before updating as a precaution.
+- Food values and recipe nutrition are estimates per 100 g or per serving and vary by recipe, brand and cooking method. Use package labels where available.
+- Food/recipe photos are loaded from Unsplash over the internet; they may not show offline.
+- Open Food Facts online product search needs internet.
+- Muscle explorer is an interactive illustrated front/back map with drag rotation, not a medical-grade 3D anatomical model. The muscle buttons open matching exercise groups.
+- Existing browser reminders still are not guaranteed when the app is closed.
 
-FREE INSTALL VIA GITHUB PAGES (PHONE)
-1. Sign in/create a GitHub account at https://github.com/
-2. Create a new repository named sk-fit-pro. Public is okay for hosting app code; do not upload personal backup files.
-3. Upload the five package files from this ZIP to the repository root: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
-4. Open repository Settings -> Pages.
-5. Under Build and deployment, choose Deploy from a branch; branch main; folder /(root); Save.
-6. Wait for the Pages URL shown there (usually https://YOUR-USERNAME.github.io/sk-fit-pro/).
-7. Open that URL in Chrome on Android. Menu (three dots) -> Install app or Add to Home screen -> Install.
-8. Open SK FIT PRO from its new home-screen icon.
+Upload the CONTENTS of this folder to the GitHub repository root and replace files with matching names. Do not upload the enclosing folder or ZIP file.
 
-UPDATES
-When replacing files with a newer version, upload/commit the new files. Reopen the installed app online to receive the update. If an old cached version remains, close/reopen or clear the site's cache from Chrome settings.
+
+Version 4.1 Real 3D anatomy: uses the Écorché GLB model by Charleeh, licensed CC BY-SA 4.0. The 3D model is streamed from jsDelivr on first load, so internet is required. Drag to rotate, pinch to zoom, tap a muscle mesh, and switch superficial/deep/all layers. Educational use only, not medical advice.

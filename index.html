@@ -63,6 +63,21 @@ h3{font-size:14px;margin:2px 0 8px}
 @media(max-width:380px){.exercise-tools{grid-template-columns:1fr}}
 
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Version 4 additions */
+.tabs{overflow-x:auto;gap:2px}.tabs button{flex:1 0 58px}
+.food-result{justify-content:flex-start}.food-thumb{width:62px;height:62px;object-fit:cover;border-radius:10px;background:#30333a;flex:0 0 62px}.food-result .food-info{flex:1;min-width:0}.food-result .food-info small{line-height:1.35}
+.meal-chip{display:inline-block;background:#302126;color:#ffb4b4;border:1px solid #69343a;border-radius:20px;padding:4px 9px;font-size:11px;margin:3px}
+.recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.recipe-card{background:var(--panel2);border:1px solid var(--line);border-radius:13px;overflow:hidden}.recipe-card img{width:100%;height:108px;object-fit:cover;background:#30333a}.recipe-card .recipe-body{padding:9px}.recipe-card h4{margin:0 0 5px;font-size:13px}.recipe-card p{font-size:11px;color:var(--muted);margin:3px 0}.recipe-detail{background:#202229;border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:10px}.recipe-detail li{font-size:12px;line-height:1.5;margin:4px 0}
+.body-stage{background:radial-gradient(circle at 50% 35%,#292d35,#15171c 72%);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;touch-action:pan-y;user-select:none;overflow:hidden}.body-figure{height:310px;display:flex;align-items:center;justify-content:center;transition:transform .18s ease;transform-style:preserve-3d}.body-figure svg{height:100%;max-width:100%;filter:drop-shadow(0 5px 12px #0008)}.body-figure .skin{fill:#777d88;stroke:#b7bdc7;stroke-width:2}.body-figure .muscle{fill:#ef4444;stroke:#ff9b9b;stroke-width:1;opacity:.82}.body-figure .muscle2{fill:#f97316;stroke:#ffc18a;stroke-width:1;opacity:.8}.body-angle{font-size:12px;color:var(--muted);margin:4px}.muscle-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.muscle-list button{font-size:11px;padding:9px 4px}.muscle-list button.active{background:#b91c1c;border-color:#ff7777}.muscle-detail{margin-top:10px;padding:12px;background:var(--panel2);border-radius:12px;border:1px solid var(--line)}.muscle-detail h3{margin:0 0 5px}.muscle-detail .exercise-card{margin:7px 0}
+.about-mark{width:64px;height:64px;border-radius:18px;background:var(--red);display:grid;place-items:center;font-size:28px;font-weight:900;margin:4px auto 12px}.about-center{text-align:center;padding:24px 12px}.about-name{font-size:22px;font-weight:850;letter-spacing:.3px}.food-meal-select{margin:8px 0}
+@media(max-width:380px){.recipe-grid{grid-template-columns:1fr 1fr}.muscle-list{grid-template-columns:repeat(2,minmax(0,1fr))}.body-figure{height:270px}}
+
+
+/* Real interactive 3D anatomy viewer */
+.real3d-stage{padding:8px;touch-action:none;position:relative}.real3d-stage #anatomy3d{height:430px;width:100%;position:relative;overflow:hidden;border-radius:12px}.real3d-stage canvas{display:block;width:100%;height:100%;touch-action:none}.real3d-stage .body-angle{padding:6px 0}.anatomy-loading{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;font-size:13px;pointer-events:none}.anatomy-credit{font-size:10px;color:var(--muted);line-height:1.4;margin-top:8px}
+@media(max-width:380px){.real3d-stage #anatomy3d{height:360px}}
+
 </style>
 </head>
 <body>
@@ -90,6 +105,19 @@ h3{font-size:14px;margin:2px 0 8px}
  <div class="card">
   <div class="row"><h3>Exercise Library · सही Form सीखें</h3><span class="pill">GUIDE</span></div>
   <p class="note">Exercise चुनो और उसका सही तरीका, शरीर की Position, साँस लेने का तरीका और आम गलतियाँ पढ़ो। हर Exercise को Workout में जोड़ भी सकते हो।</p>
+  <div class="card" style="margin:10px 0;background:#17191f">
+   <div class="row"><h3>🧍 360° Muscle Explorer</h3><span class="pill">FRONT · BACK</span></div>
+   <p class="note">बॉडी पर उंगली रखकर बाएँ-दाएँ घुमाएँ या नीचे Front / Back दबाएँ। फिर किसी मसल का नाम चुनें।</p>
+   <p class="note">Realistic 3D anatomical model · Drag to rotate 360° · Pinch to zoom · Tap a muscle to explore exercises.</p>
+   <div class="body-stage real3d-stage" id="bodyStage">
+    <div id="anatomy3d" aria-label="Interactive realistic 3D human muscle anatomy"></div>
+    <div class="body-angle" id="bodyAngle">Loading 3D anatomy…</div>
+   </div>
+   <div class="row wrap" style="margin-top:8px"><button class="secondary" onclick="anatomyView('front')">Front</button><button class="secondary" onclick="anatomyView('back')">Back</button><button class="secondary" onclick="anatomyView('side')">Side</button><button class="secondary" onclick="anatomyLayer('superficial muscles')">Outer muscles</button><button class="secondary" onclick="anatomyLayer('deep muscles')">Deep muscles</button><button class="secondary" onclick="anatomyLayer('all')">All layers</button></div>
+   <div class="muscle-list" id="muscleList"></div>
+   <div class="muscle-detail" id="muscleDetail"><div class="sub">ऊपर से कोई muscle चुनें। उससे जुड़ी exercises यहाँ दिखेंगी।</div></div>
+  </div>
+
   <input id="exerciseSearch" placeholder="Search: chest press, lat pulldown, squat..." oninput="renderExerciseLibrary()">
   <select id="exerciseCategory" onchange="renderExerciseLibrary()">
    <option value="All">All muscle groups</option><option>Chest</option><option>Back</option><option>Shoulders</option><option>Biceps</option><option>Triceps</option><option>Legs</option><option>Core</option>
@@ -110,23 +138,33 @@ h3{font-size:14px;margin:2px 0 8px}
 <section id="diet" class="page">
  <h2>Food & Nutrition</h2><div class="sub">Enter nutrition values from the food label or a trusted food database.</div>
  <div class="card"><h3>🔎 Search food database</h3>
-  <div class="food-search"><input id="foodSearch" placeholder="Search: roti, biryani, banana, oil..." oninput="searchLocalFoods()"><button onclick="searchOnlineFoods()">Online</button></div>
+  <label>Meal category</label><select id="foodMeal" class="food-meal-select"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select><div class="food-search"><input id="foodSearch" placeholder="Search: roti, biryani, banana, oil..." oninput="searchLocalFoods()"><button onclick="searchOnlineFoods()">Online</button></div>
   <div class="sub">Search local Indian foods instantly. Tap Online for packaged products from Open Food Facts (internet required).</div>
   <div id="foodResults" class="food-results"></div>
   <div id="onlineStatus" class="sub"></div>
  </div>
  <div class="card" id="selectedFoodCard" style="display:none"><div class="row"><h3 id="selectedFoodName">Selected food</h3><span class="pill" id="selectedFoodSource">Database</span></div>
-  <div class="formgrid"><div><label>Quantity (grams)</label><input id="selectedGrams" type="number" min="1" value="100" oninput="updateSelectedNutrition()"></div><div><label>Serving shortcut</label><select id="servingSelect" onchange="applyServing()"><option value="100">100 g</option><option value="50">50 g</option><option value="150">150 g</option><option value="200">200 g</option><option value="250">250 g</option><option value="14">1 tbsp oil (~14 g)</option><option value="5">1 tsp (~5 g)</option></select></div></div>
-  <div class="grid" id="selectedNutrition"></div>
+  <div class="formgrid"><div><label>Quantity (grams)</label><input id="selectedGrams" type="number" min="1" value="100" oninput="updateSelectedNutrition()"></div><div><label>Serving shortcut</label><select id="servingSelect" onchange="applyServing()"><option value="100">100 g</option><option value="50">50 g</option><option value="150">150 g</option><option value="200">200 g</option><option value="250">250 g</option><option value="40">1 medium roti (~40 g)</option><option value="160">1 cup cooked rice (~160 g)</option><option value="50">1 egg (~50 g)</option><option value="14">1 tbsp oil (~14 g)</option><option value="5">1 tsp oil (~5 g)</option></select></div></div>
+  <label>Meal</label><select id="selectedMeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select><div id="selectedFoodPhoto"></div><div class="grid" id="selectedNutrition"></div>
   <button style="width:100%;margin-top:10px" onclick="addSelectedFood()">Add to food diary</button>
  </div>
  <div class="card"><h3>Add food consumed</h3>
   <label>Date</label><input type="date" id="fDate">
-  <label>Food name</label><input id="fName" placeholder="e.g. 2 boiled eggs">
+  <label>Meal</label><select id="fMeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select><label>Food name</label><input id="fName" placeholder="e.g. 2 boiled eggs">
   <div class="formgrid"><div><label>Quantity / serving</label><input id="fQty" placeholder="2 eggs / 150 g"></div><div><label>Calories (kcal)</label><input id="fCal" type="number" min="0" placeholder="150"></div><div><label>Protein (g)</label><input id="fProtein" type="number" min="0" step=".1" placeholder="12"></div><div><label>Carbs (g)</label><input id="fCarbs" type="number" min="0" step=".1" placeholder="1"></div><div><label>Fat (g)</label><input id="fFat" type="number" min="0" step=".1" placeholder="10"></div><div><label>Fiber (g)</label><input id="fFiber" type="number" min="0" step=".1" placeholder="0"></div></div>
   <button onclick="addFood()">Save food</button>
  </div>
  <div class="card"><div class="row"><h3>Food log</h3><span class="pill" id="foodTotal">0 kcal</span></div><div id="foodList"></div></div>
+</section>
+
+
+<section id="recipes" class="page">
+ <h2>Meals & Healthy Recipes</h2><p class="sub">Breakfast · Lunch · Dinner · Snacks · Weight-loss friendly ideas</p>
+ <div class="card"><h3>🍽️ Meal planner</h3><div class="formgrid"><div><label>Choose meal</label><select id="recipeMeal" onchange="renderRecipes()"><option>All</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select></div><div><label>Find recipe</label><input id="recipeSearch" placeholder="Search oats, chicken..." oninput="renderRecipes()"></div></div><div id="recipeGrid" class="recipe-grid"></div><div id="recipeDetail"></div></div>
+ <div class="card"><h3>💡 Cooking measurements</h3><p class="note">1 tsp oil ≈ 5 g (about 45 kcal); 1 tbsp oil ≈ 14 g (about 124 kcal). Measure oil instead of pouring freely. Recipe nutrition is approximate and changes with ingredients and portion size.</p></div>
+</section>
+<section id="about" class="page">
+ <div class="card about-center"><div class="about-mark">SK</div><h2>SK FIT PRO</h2><p class="sub">Your Personal Fitness & Nutrition Companion</p><div class="divider"></div><div class="sub" style="margin-top:20px">CREATED BY</div><div class="about-name">Sahid Saiyad</div><p class="note" style="margin-top:18px">Train Smart. Eat Right. Stay Consistent.</p><span class="pill">VERSION 4.1 · REAL 3D ANATOMY</span><p class="anatomy-credit">3D anatomy model: Écorché by Charleeh · CC BY-SA 4.0 · Based on BodyParts3D and Z-Anatomy.</p></div>
 </section>
 
 <section id="water" class="page">
@@ -147,8 +185,10 @@ h3{font-size:14px;margin:2px 0 8px}
  <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
  <button data-page="workout" onclick="showPage('workout')"><b>🏋</b>Workout</button>
  <button data-page="diet" onclick="showPage('diet')"><b>🍎</b>Diet</button>
+ <button data-page="recipes" onclick="showPage('recipes')"><b>🥗</b>Meals</button>
  <button data-page="water" onclick="showPage('water')"><b>💧</b>Water</button>
  <button data-page="progress" onclick="showPage('progress')"><b>▥</b>Progress</button>
+ <button data-page="about" onclick="showPage('about')"><b>ⓘ</b>About</button>
 </nav>
 <script>
 const KEY='skfitpro_v1';
@@ -200,6 +240,60 @@ const EXERCISES = [
  {name:"Dead Bug",group:"Core",level:"Beginner",equipment:"Mat",setup:"पीठ के बल लेटें, हाथ ऊपर, घुटने 90°। कमर को आराम से mat के पास रखें।",steps:["एक हाथ और विपरीत पैर धीरे नीचे बढ़ाएँ।","कमर को arch होने से रोकें।","वापस आएँ और दूसरी तरफ दोहराएँ।"],breath:"हाथ-पैर दूर करते समय साँस बाहर; वापस आते समय अंदर।",mistakes:["कमर को arch होने देना।","बहुत तेज चलना।","गर्दन में तनाव लेना."]},
  {name:"Glute Bridge",group:"Legs",level:"Beginner",equipment:"Mat",setup:"पीठ के बल लेटें, घुटने मुड़े, पैर hip-width और एड़ियाँ कूल्हों के पास।",steps:["पेट हल्का कसें और एड़ियों से जमीन दबाएँ।","कूल्हे ऊपर उठाएँ जब तक कंधे-कूल्हे-घुटने लगभग सीध में हों।","ऊपर कमर को जरूरत से ज्यादा arch न करें; धीरे नीचे आएँ।"],breath:"ऊपर उठते समय बाहर; नीचे आते समय अंदर।",mistakes:["कमर को ज्यादा arch करना।","घुटने अंदर गिराना।","पैर बहुत दूर रखना."]}
 ];
+
+// Interactive muscle explorer: drag to rotate between front and back anatomy views.
+const MUSCLES=[
+ {name:'Chest',side:'front',group:'Chest',desc:'Pectoralis major/minor · pushing movements.'},
+ {name:'Shoulders',side:'front',group:'Shoulders',desc:'Deltoids · pressing and raising movements.'},
+ {name:'Biceps',side:'front',group:'Biceps',desc:'Front upper arm · elbow flexion.'},
+ {name:'Forearms',side:'front',group:'Biceps',desc:'Grip and wrist muscles.'},
+ {name:'Abs',side:'front',group:'Core',desc:'Rectus abdominis · trunk control.'},
+ {name:'Obliques',side:'front',group:'Core',desc:'Side abdominal muscles · rotation and stability.'},
+ {name:'Quadriceps',side:'front',group:'Legs',desc:'Front thigh · knee extension.'},
+ {name:'Calves',side:'front',group:'Legs',desc:'Lower leg muscles · ankle movement.'},
+ {name:'Trapezius',side:'back',group:'Back',desc:'Upper back and neck region.'},
+ {name:'Lats',side:'back',group:'Back',desc:'Latissimus dorsi · pulling movements.'},
+ {name:'Triceps',side:'back',group:'Triceps',desc:'Back upper arm · elbow extension.'},
+ {name:'Rear Delts',side:'back',group:'Shoulders',desc:'Back of shoulders · horizontal pulling.'},
+ {name:'Lower Back',side:'back',group:'Back',desc:'Spinal erectors · trunk support.'},
+ {name:'Glutes',side:'back',group:'Legs',desc:'Hip extension and stability.'},
+ {name:'Hamstrings',side:'back',group:'Legs',desc:'Back thigh · hip extension and knee flexion.'}
+];
+let bodyAngle=0,bodyDrag=null,activeMuscle='';
+function bodySvg(side){
+ const front=side==='front';
+ return `<svg viewBox="0 0 220 500" role="img" aria-label="${front?'Front':'Back'} muscle anatomy illustration">
+ <g class="skin"><circle cx="110" cy="39" r="25"/><path d="M91 65 L129 65 L135 86 Q158 90 174 112 L163 185 L151 183 L147 250 L139 300 L133 390 L126 477 L105 477 L101 390 L94 477 L73 477 L79 390 L82 300 L69 250 L65 183 L53 185 L46 112 Q62 90 85 86 Z"/><path d="M53 112 L36 128 L20 225 L29 230 L51 160 M167 112 L184 128 L200 225 L191 230 L169 160"/></g>
+ ${front?`<g><path class="muscle" d="M68 111 Q84 93 108 111 L106 145 Q85 154 69 137Z"/><path class="muscle" d="M112 111 Q136 93 152 111 L151 137 Q135 154 114 145Z"/><path class="muscle2" d="M58 143 Q72 139 78 158 L70 197 L55 192Z M162 143 Q148 139 142 158 L150 197 L165 192Z"/><path class="muscle" d="M91 155 L108 155 L106 220 L91 220Z M112 155 L129 155 L129 220 L114 220Z"/><path class="muscle2" d="M86 228 L107 228 L104 292 L85 292Z M113 228 L135 228 L135 292 L116 292Z"/><path class="muscle" d="M78 300 L105 300 L100 391 L78 391Z M115 300 L142 300 L142 391 L120 391Z"/><path class="muscle2" d="M82 395 L101 395 L96 463 L80 463Z M119 395 L138 395 L140 463 L124 463Z"/></g>`:`<g><path class="muscle2" d="M76 94 Q110 76 144 94 L151 145 Q130 163 110 151 Q90 163 69 145Z"/><path class="muscle" d="M76 148 L105 153 L103 225 L83 244 L70 184Z M144 148 L115 153 L117 225 L137 244 L150 184Z"/><path class="muscle2" d="M56 144 Q71 136 78 160 L70 202 L55 193Z M164 144 Q149 136 142 160 L150 202 L165 193Z"/><path class="muscle" d="M88 245 L107 245 L104 293 L85 293Z M113 245 L132 245 L135 293 L116 293Z"/><path class="muscle2" d="M78 300 L104 300 L99 389 L79 389Z M116 300 L142 300 L141 389 L121 389Z"/><path class="muscle" d="M81 395 L101 395 L96 463 L80 463Z M119 395 L139 395 L140 463 L124 463Z"/></g>`}
+ ${front?`<g class="hotspots"><g onclick="selectMuscle('Chest')" style="cursor:pointer"><circle cx="110" cy="127" r="8" fill="#fff" stroke="#ef4444" stroke-width="3"/><text x="110" y="119" text-anchor="middle" font-size="10" fill="#fff">CHEST</text></g><g onclick="selectMuscle('Biceps')" style="cursor:pointer"><circle cx="62" cy="170" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/><circle cx="158" cy="170" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/><text x="110" y="184" text-anchor="middle" font-size="9" fill="#fff">BICEPS</text></g><g onclick="selectMuscle('Abs')" style="cursor:pointer"><circle cx="110" cy="205" r="8" fill="#fff" stroke="#ef4444" stroke-width="3"/><text x="110" y="219" text-anchor="middle" font-size="10" fill="#fff">ABS</text></g><g onclick="selectMuscle('Quadriceps')" style="cursor:pointer"><circle cx="91" cy="335" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/><circle cx="129" cy="335" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/><text x="110" y="352" text-anchor="middle" font-size="9" fill="#fff">QUADS</text></g></g>`:`<g class="hotspots"><g onclick="selectMuscle('Trapezius')" style="cursor:pointer"><circle cx="110" cy="112" r="8" fill="#fff" stroke="#ef4444" stroke-width="3"/><text x="110" y="100" text-anchor="middle" font-size="9" fill="#fff">TRAPS</text></g><g onclick="selectMuscle('Lats')" style="cursor:pointer"><circle cx="85" cy="185" r="8" fill="#fff" stroke="#ef4444" stroke-width="3"/><circle cx="135" cy="185" r="8" fill="#fff" stroke="#ef4444" stroke-width="3"/><text x="110" y="202" text-anchor="middle" font-size="10" fill="#fff">LATS</text></g><g onclick="selectMuscle('Triceps')" style="cursor:pointer"><circle cx="61" cy="170" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/><circle cx="159" cy="170" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/><text x="110" y="230" text-anchor="middle" font-size="9" fill="#fff">TRICEPS</text></g><g onclick="selectMuscle('Glutes')" style="cursor:pointer"><circle cx="95" cy="270" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/><circle cx="125" cy="270" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/><text x="110" y="285" text-anchor="middle" font-size="9" fill="#fff">GLUTES</text></g><g onclick="selectMuscle('Hamstrings')" style="cursor:pointer"><circle cx="91" cy="340" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/><circle cx="129" cy="340" r="7" fill="#fff" stroke="#ef4444" stroke-width="3"/><text x="110" y="357" text-anchor="middle" font-size="9" fill="#fff">HAMSTRINGS</text></g></g>`}
+ </svg>`;
+}
+function renderBody(){const list=document.getElementById('muscleList');if(list&&!list.dataset.ready){list.innerHTML=MUSCLES.map(m=>`<button class="secondary" onclick="selectMuscle('${m.name}')">${m.name}</button>`).join('');list.dataset.ready='1'}}
+function setBodySide(side){window.anatomyView?.(side)}
+function rotateBody(deg){window.anatomyView?.('back')}
+function bodyDragStart(){} function bodyDragMove(){} function bodyDragEnd(){}
+function selectMuscle(name){activeMuscle=name;const m=MUSCLES.find(x=>x.name===name);if(!m)return;const ex=EXERCISES.filter(x=>x.group===m.group);document.getElementById('muscleDetail').innerHTML=`<h3>${esc(m.name)}</h3><p class="note">${esc(m.desc)} · Exercise category: ${esc(m.group)}</p>`+(ex.length?ex.map(e=>`<details class="exercise-card"><summary>${esc(e.name)}</summary><div class="exercise-meta">${esc(e.level)} · ${esc(e.equipment)}</div><h4>Starting position</h4><p>${esc(e.setup)}</p><h4>How to perform</h4><ul>${e.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Breathing</h4><p>${esc(e.breath)}</p><h4>Common mistakes</h4><ul>${e.mistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="exercise-actions"><button onclick="useLibraryExercise(${EXERCISES.indexOf(e)});showPage('workout')">Add to workout</button><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.name+' proper form tutorial')}">Watch demo search ↗</a></div></details>`).join(''):'<p class="note">इस muscle group की detailed exercise library जल्द बढ़ाई जाएगी।');renderBody()}
+
+const RECIPES=[
+ {name:'Masala Oats',meal:'Breakfast',time:'10 min',serves:1,cal:260,protein:11,carbs:39,fat:7,oil:1,ingredients:['Oats 40 g','Onion 30 g','Tomato 40 g','Mixed vegetables 60 g','Oil 1 tsp (5 g)','Water 200 ml','Salt, turmeric, chilli'],steps:['पैन में 1 tsp तेल गरम करें।','प्याज और टमाटर हल्का पकाएँ।','सब्जियाँ और मसाले डालें।','ओट्स और पानी डालकर 4–5 मिनट पकाएँ।'],photo:'photo-1517673132405-a56a62b18caf'},
+ {name:'Egg & Veg Omelette',meal:'Breakfast',time:'8 min',serves:1,cal:220,protein:17,carbs:5,fat:14,oil:1,ingredients:['2 whole eggs','Onion 20 g','Tomato 20 g','Spinach 20 g','Oil 1 tsp (5 g)'],steps:['अंडे फेंटकर सब्जियाँ मिलाएँ।','नॉन-स्टिक पैन पर 1 tsp तेल लगाएँ।','धीमी आँच पर दोनों तरफ पकाएँ।'],photo:'photo-1525351484163-7529414344d8'},
+ {name:'Moong Dal Chilla',meal:'Breakfast',time:'20 min',serves:2,cal:310,protein:19,carbs:44,fat:6,oil:1,ingredients:['Soaked moong dal 100 g','Ginger 5 g','Green chilli','Onion 30 g','Oil 1 tsp (5 g)','Curd 50 g'],steps:['भीगी मूंग दाल को अदरक और पानी के साथ पीसें।','प्याज और मिर्च मिलाएँ।','तवे पर पतला चीला फैलाएँ।','थोड़े तेल से दोनों तरफ सुनहरा पकाएँ।'],photo:'photo-1601050690597-df0568f70950'},
+ {name:'Chicken Salad Bowl',meal:'Lunch',time:'20 min',serves:1,cal:330,protein:38,carbs:18,fat:11,oil:1,ingredients:['Chicken breast 120 g','Cucumber 60 g','Tomato 60 g','Lettuce 40 g','Curd 40 g','Oil 1 tsp (5 g)','Lemon, pepper, salt'],steps:['चिकन में नमक, काली मिर्च और नींबू लगाएँ।','1 tsp तेल में अच्छी तरह पकाएँ।','सब्जियाँ काटकर बाउल में रखें।','चिकन और दही की ड्रेसिंग डालें।'],photo:'photo-1546069901-ba9599a7e63c'},
+ {name:'Dal + 1 Roti + Salad',meal:'Lunch',time:'25 min',serves:1,cal:390,protein:17,carbs:62,fat:8,oil:1,ingredients:['Cooked dal 180 g','Whole wheat roti 40 g','Cucumber 50 g','Tomato 50 g','Tadka oil 1 tsp (5 g)'],steps:['दाल को हल्दी और मसालों के साथ पकाएँ।','तड़के में कुल 1 tsp तेल मापकर डालें।','एक मध्यम रोटी सेंकें।','खीरा-टमाटर सलाद के साथ परोसें।'],photo:'photo-1547592180-85f173990554'},
+ {name:'Grilled Chicken & Rice',meal:'Lunch',time:'25 min',serves:1,cal:460,protein:39,carbs:55,fat:9,oil:1,ingredients:['Chicken breast 130 g','Cooked rice 150 g','Beans 60 g','Carrot 40 g','Oil 1 tsp (5 g)','Spices'],steps:['चिकन पर मसाले लगाकर 10 मिनट रखें।','1 tsp तेल में पैन पर पूरी तरह पकाएँ।','सब्जियाँ हल्की sauté करें।','मापे हुए चावल के साथ परोसें।'],photo:'photo-1512621776951-a57141f2eefd'},
+ {name:'Paneer Bhurji',meal:'Dinner',time:'15 min',serves:1,cal:320,protein:22,carbs:12,fat:21,oil:1,ingredients:['Low-fat paneer 120 g','Onion 40 g','Tomato 50 g','Capsicum 40 g','Oil 1 tsp (5 g)','Spices'],steps:['पैन में 1 tsp तेल गरम करें।','प्याज, टमाटर और शिमला मिर्च पकाएँ।','मसाले और crumbled paneer डालें।','3–4 मिनट पकाकर परोसें।'],photo:'photo-1631452180519-c014fe946bc7'},
+ {name:'Moong Dal Khichdi',meal:'Dinner',time:'25 min',serves:1,cal:350,protein:15,carbs:61,fat:5,oil:1,ingredients:['Rice 35 g raw','Moong dal 35 g raw','Mixed vegetables 80 g','Oil 1 tsp (5 g)','Cumin, turmeric, salt'],steps:['चावल और दाल धोकर 15 मिनट भिगोएँ।','कुकर में 1 tsp तेल और जीरा डालें।','सब्जियाँ, दाल, चावल, हल्दी और पानी डालें।','3–4 सीटी या नरम होने तक पकाएँ।'],photo:'photo-1547592180-85f173990554'},
+ {name:'Greek Yogurt Fruit Bowl',meal:'Snacks',time:'5 min',serves:1,cal:190,protein:15,carbs:26,fat:3,oil:0,ingredients:['Plain Greek yogurt 150 g','Apple 60 g','Banana 50 g','Almonds 5 g'],steps:['फल धोकर छोटे टुकड़ों में काटें।','दही को बाउल में डालें।','फल और कटे बादाम ऊपर डालें।'],photo:'photo-1490645935967-10de6ba17061'},
+ {name:'Roasted Chana Snack',meal:'Snacks',time:'2 min',serves:1,cal:165,protein:9,carbs:27,fat:3,oil:0,ingredients:['Roasted chana 30 g','Cucumber 50 g','Lemon and chaat masala'],steps:['भुना चना बाउल में लें।','खीरा, नींबू और चाट मसाला मिलाएँ।'],photo:'photo-1505576399274-565b52d4ac71'},
+ {name:'Besan Chilla',meal:'Breakfast',time:'15 min',serves:1,cal:280,protein:13,carbs:34,fat:10,oil:1,ingredients:['Besan 60 g','Onion 30 g','Tomato 30 g','Curd 40 g','Oil 1 tsp (5 g)','Ajwain, turmeric'],steps:['बेसन में पानी, दही और मसाले मिलाकर घोल बनाएँ।','प्याज और टमाटर मिलाएँ।','तवे पर 1 tsp तेल से 2 छोटे चीले पकाएँ।'],photo:'photo-1601050690597-df0568f70950'},
+ {name:'Fish Tawa Fry',meal:'Dinner',time:'18 min',serves:1,cal:290,protein:34,carbs:4,fat:15,oil:1,ingredients:['Fish fillet 150 g','Lemon juice','Chilli, turmeric, salt','Oil 1 tsp (5 g)'],steps:['मछली पर नींबू और मसाले लगाकर 10 मिनट रखें।','नॉन-स्टिक तवे पर 1 tsp तेल डालें।','मध्यम आँच पर दोनों तरफ पूरी तरह पकाएँ।'],photo:'photo-1519708227418-c8fd9a32b7a2'}
+];
+function photoUrl(id){return id?`https://images.unsplash.com/${id}?auto=format&fit=crop&w=420&q=75`:''}
+function foodPhoto(name){const n=name.toLowerCase();let id='photo-1547592180-85f173990554';if(/egg|omelette/.test(n))id='photo-1525351484163-7529414344d8';else if(/chicken|meat|biryani/.test(n))id='photo-1563379091339-03246963d96c';else if(/fruit|banana|apple|mango|orange/.test(n))id='photo-1490645935967-10de6ba17061';else if(/salad|cucumber|tomato|vegetable|broccoli/.test(n))id='photo-1512621776951-a57141f2eefd';else if(/oat/.test(n))id='photo-1517673132405-a56a62b18caf';else if(/paneer|cheese/.test(n))id='photo-1631452180519-c014fe946bc7';else if(/roti|chapati|dal|rice|khichdi/.test(n))id='photo-1547592180-85f173990554';else if(/fish/.test(n))id='photo-1519708227418-c8fd9a32b7a2';return photoUrl(id)}
+function renderRecipes(){const q=(document.getElementById('recipeSearch')?.value||'').toLowerCase();const meal=document.getElementById('recipeMeal')?.value||'All';const a=RECIPES.map((r,i)=>({...r,i})).filter(r=>(meal==='All'||r.meal===meal)&&(r.name+' '+r.ingredients.join(' ')).toLowerCase().includes(q));document.getElementById('recipeGrid').innerHTML=a.map(r=>`<div class="recipe-card"><img src="${photoUrl(r.photo)}" alt="${esc(r.name)}" loading="lazy" onerror="this.style.display='none'"><div class="recipe-body"><h4>${esc(r.name)}</h4><p>${r.meal} · ${r.time}</p><p>${r.cal} kcal · P ${r.protein}g</p><button style="width:100%;margin-top:7px" onclick="openRecipe(${r.i})">View recipe</button></div></div>`).join('')||'<div class="empty">No recipe found.</div>'}
+function openRecipe(i){const r=RECIPES[i];document.getElementById('recipeDetail').innerHTML=`<div class="recipe-detail"><div class="row"><h3>${esc(r.name)}</h3><span class="pill">${r.cal} kcal</span></div><p class="note">${r.meal} · ${r.time} · Serves ${r.serves}</p><p><b>Nutrition (approx.)</b>: Protein ${r.protein} g · Carbs ${r.carbs} g · Fat ${r.fat} g</p><p><b>Oil required:</b> ${r.oil?`${r.oil} tsp (${r.oil*5} g)`:'No added oil'} ${r.oil?'(~'+(r.oil*45)+' kcal)':''}</p><h4>Ingredients</h4><ul>${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>How to make</h4><ol>${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><button onclick="addRecipeToDiary(${i})">Add this meal to today's diary</button></div>`;document.getElementById('recipeDetail').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function addRecipeToDiary(i){const r=RECIPES[i];db.foods.unshift({id:Date.now(),date:today(),name:r.name,qty:'1 serving',meal:r.meal,cal:r.cal,protein:r.protein,carbs:r.carbs,fat:r.fat,fiber:0,source:'SK FIT PRO recipe estimate'});save();alert('Recipe added to today\'s food diary')}
+
 function renderExerciseLibrary(){
  const q=(document.getElementById('exerciseSearch')?.value||'').toLowerCase().trim();
  const group=document.getElementById('exerciseCategory')?.value||'All';
@@ -293,7 +387,42 @@ const FOOD_DB=[
 ["Samosa vegetable","Snacks",262,5,30,14,3],
 ["French fries","Snacks",312,3.4,41,15,3.8],
 ["Pizza cheese","Fast food",266,11,33,10,2.3],
-["Burger chicken","Fast food",250,13,25,11,1.5]
+["Burger chicken","Fast food",250,13,25,11,1.5],
+["Idli","Indian meals",58,2,12,0.4,0.8],
+["Plain dosa","Indian meals",168,4,28,4,1.2],
+["Masala dosa","Indian meals",190,4,28,6,2],
+["Poha cooked","Indian meals",130,2.5,24,3,2],
+["Upma cooked","Indian meals",150,4,25,4,2],
+["Gujarati thepla","Indian meals",290,7,42,10,5],
+["Dhokla","Indian meals",160,8,22,5,2],
+["Pav bhaji","Indian meals",150,4,22,5,3],
+["Sprouts moong","Indian meals",30,3,6,0.2,1.8],
+["Boiled chickpeas","Pulses",164,8.9,27.4,2.6,7.6],
+["Soy chunks cooked","Pulses",110,16,10,0.5,5],
+["Tofu","Dairy alternatives",76,8,1.9,4.8,0.3],
+["Sweet potato boiled","Vegetables",76,1.4,17.7,0.1,2.5],
+["Carrot","Vegetables",41,0.9,9.6,0.2,2.8],
+["Cauliflower","Vegetables",25,1.9,5,0.3,2],
+["Onion","Vegetables",40,1.1,9.3,0.1,1.7],
+["Capsicum","Vegetables",20,0.9,4.6,0.2,1.7],
+["Mushroom","Vegetables",22,3.1,3.3,0.3,1],
+["Pomegranate","Fruit",83,1.7,18.7,1.2,4],
+["Pineapple","Fruit",50,0.5,13.1,0.1,1.4],
+["Strawberry","Fruit",32,0.7,7.7,0.3,2],
+["Dates","Fruit",282,2.5,75,0.4,8],
+["Lassi sweet","Dairy",90,3,13,3,0],
+["Buttermilk chaas","Dairy",40,2,4,1.5,0],
+["Whey protein powder","Supplements",400,80,8,5,0],
+["Fish cooked","Meat & eggs",128,26,0,2.7,0],
+["Prawns cooked","Meat & eggs",99,24,0.2,0.3,0],
+["Turkey/chicken mince cooked","Meat & eggs",190,27,0,8,0],
+["Besan","Grains & pulses",387,22,58,7,11],
+["Ragi flour","Grains",336,7.3,72,1.5,11.5],
+["Jowar roti","Indian staples",330,10,72,3.5,6.5],
+["Bajra roti","Indian staples",361,11.6,67,5,9],
+["Popcorn air-popped","Snacks",387,13,78,4.5,15],
+["Dark chocolate","Desserts",598,7.8,46,43,11],
+["Mayonnaise","Spreads",680,1,0.6,75,0]
 ];
 // Correct a few recipe-dependent entries with explicit approximate values.
 FOOD_DB.find(x=>x[0]==="Dal tadka").splice(2,5,120,6,15,3.5,4);
@@ -303,13 +432,13 @@ let selectedFood=null;
 function searchLocalFoods(){
  const q=(val('foodSearch')||'').toLowerCase();
  const matches=FOOD_DB.filter(x=>!q||(x[0]+' '+x[1]).toLowerCase().includes(q)).slice(0,35);
- document.getElementById('foodResults').innerHTML=matches.length?matches.map((x,i)=>`<div class="food-result"><div><strong>${esc(x[0])}</strong><small>${esc(x[1])} · ${x[2]} kcal / 100g</small></div><button onclick="selectLocalFood(${FOOD_DB.indexOf(x)})">Select</button></div>`).join(''):'<div class="empty">No local match. Try Online search.</div>';
+ document.getElementById('foodResults').innerHTML=matches.length?matches.map((x,i)=>`<div class="food-result"><img class="food-thumb" src="${foodPhoto(x[0])}" alt="${esc(x[0])}" loading="lazy" onerror="this.style.display='none'"><div class="food-info"><strong>${esc(x[0])}</strong><small>${esc(x[1])} · ${x[2]} kcal / 100g</small></div><button onclick="selectLocalFood(${FOOD_DB.indexOf(x)})">Select</button></div>`).join(''):'<div class="empty">No local match. Try Online search.</div>';
 }
 function selectLocalFood(i){const x=FOOD_DB[i];selectedFood={name:x[0],source:'Approx. local',cal:x[2],protein:x[3],carbs:x[4],fat:x[5],fiber:x[6]};showSelectedFood()}
-function showSelectedFood(){if(!selectedFood)return;document.getElementById('selectedFoodCard').style.display='block';document.getElementById('selectedFoodName').textContent=selectedFood.name;document.getElementById('selectedFoodSource').textContent=selectedFood.source;document.getElementById('selectedGrams').value=100;document.getElementById('servingSelect').value='100';updateSelectedNutrition();document.getElementById('selectedFoodCard').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function showSelectedFood(){if(!selectedFood)return;document.getElementById('selectedFoodCard').style.display='block';document.getElementById('selectedFoodPhoto').innerHTML=`<img src="${foodPhoto(selectedFood.name)}" alt="${esc(selectedFood.name)}" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin:8px 0" onerror="this.style.display='none'">`;document.getElementById('selectedMeal').value=document.getElementById('foodMeal').value||'Breakfast';document.getElementById('selectedFoodName').textContent=selectedFood.name;document.getElementById('selectedFoodSource').textContent=selectedFood.source;document.getElementById('selectedGrams').value=100;document.getElementById('servingSelect').value='100';updateSelectedNutrition();document.getElementById('selectedFoodCard').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function applyServing(){document.getElementById('selectedGrams').value=document.getElementById('servingSelect').value;updateSelectedNutrition()}
 function updateSelectedNutrition(){if(!selectedFood)return;const g=Math.max(0,Number(val('selectedGrams'))||0)/100;const names=[['Calories','cal','kcal'],['Protein','protein','g'],['Carbs','carbs','g'],['Fat','fat','g'],['Fiber','fiber','g']];document.getElementById('selectedNutrition').innerHTML=names.map(([n,k,u])=>`<div class="metric"><div class="k">${n.toUpperCase()}</div><div class="v">${(selectedFood[k]*g).toFixed(k==='cal'?0:1)} <small>${u}</small></div></div>`).join('')}
-function addSelectedFood(){if(!selectedFood)return;const g=Math.max(1,Number(val('selectedGrams'))||100)/100;db.foods.unshift({id:Date.now(),date:today(),name:selectedFood.name,qty:(g*100).toFixed(0)+' g',cal:+(selectedFood.cal*g).toFixed(1),protein:+(selectedFood.protein*g).toFixed(1),carbs:+(selectedFood.carbs*g).toFixed(1),fat:+(selectedFood.fat*g).toFixed(1),fiber:+(selectedFood.fiber*g).toFixed(1),source:selectedFood.source});save();alert("Food added to today’s diary");document.getElementById('selectedFoodCard').style.display='none';selectedFood=null}
+function addSelectedFood(){if(!selectedFood)return;const g=Math.max(1,Number(val('selectedGrams'))||100)/100;db.foods.unshift({id:Date.now(),date:today(),name:selectedFood.name,qty:(g*100).toFixed(0)+' g',cal:+(selectedFood.cal*g).toFixed(1),protein:+(selectedFood.protein*g).toFixed(1),carbs:+(selectedFood.carbs*g).toFixed(1),fat:+(selectedFood.fat*g).toFixed(1),fiber:+(selectedFood.fiber*g).toFixed(1),source:selectedFood.source,meal:document.getElementById('selectedMeal').value});save();alert("Food added to today’s diary");document.getElementById('selectedFoodCard').style.display='none';selectedFood=null}
 async function searchOnlineFoods(){
  const q=val('foodSearch');if(!q)return alert('Type a food or product name first');
  const status=document.getElementById('onlineStatus');status.textContent='Searching Open Food Facts…';
@@ -323,8 +452,8 @@ async function searchOnlineFoods(){
 }
 function selectOnlineFood(i){const p=window.offProducts[i],n=p.nutriments||{};selectedFood={name:p.product_name,source:'Open Food Facts',cal:Number(n['energy-kcal_100g']??(Number(n['energy_100g'])/4.184))||0,protein:Number(n.proteins_100g)||0,carbs:Number(n.carbohydrates_100g)||0,fat:Number(n.fat_100g)||0,fiber:Number(n.fiber_100g)||0};showSelectedFood()}
 
-function addFood(){if(!val('fName'))return alert('Enter food name');db.foods.unshift({id:Date.now(),date:val('fDate')||today(),name:val('fName'),qty:val('fQty'),cal:num('fCal'),protein:num('fProtein'),carbs:num('fCarbs'),fat:num('fFat'),fiber:num('fFiber')});save();['fName','fQty','fCal','fProtein','fCarbs','fFat','fFiber'].forEach(x=>document.getElementById(x).value='')}
-function renderDiet(){const a=dayFoods();document.getElementById('foodTotal').textContent=Math.round(totals().cal)+' kcal';document.getElementById('foodList').innerHTML=a.length?a.map(x=>`<div class="listitem row"><div><strong>${esc(x.name)}</strong><small>${esc(x.qty)} · ${x.cal} kcal · P ${x.protein}g · C ${x.carbs}g · F ${x.fat}g · Fiber ${x.fiber}g</small></div><button class="danger" onclick="deleteFood(${x.id})">×</button></div>`).join(''):'<div class="empty">No food added today.</div>'}
+function addFood(){if(!val('fName'))return alert('Enter food name');db.foods.unshift({id:Date.now(),date:val('fDate')||today(),name:val('fName'),qty:val('fQty'),cal:num('fCal'),protein:num('fProtein'),carbs:num('fCarbs'),fat:num('fFat'),fiber:num('fFiber'),meal:document.getElementById('fMeal').value});save();['fName','fQty','fCal','fProtein','fCarbs','fFat','fFiber'].forEach(x=>document.getElementById(x).value='')}
+function renderDiet(){const a=dayFoods();document.getElementById('foodTotal').textContent=Math.round(totals().cal)+' kcal';const meals=['Breakfast','Lunch','Dinner','Snacks'];document.getElementById('foodList').innerHTML=a.length?meals.map(m=>{const items=a.filter(x=>(x.meal||'Snacks')===m);return items.length?`<h3>${m} <span class="pill">${Math.round(items.reduce((n,x)=>n+(Number(x.cal)||0),0))} kcal</span></h3>`+items.map(x=>`<div class="listitem row"><div><strong>${esc(x.name)}</strong><small>${esc(x.qty)} · ${x.cal} kcal · P ${x.protein}g · C ${x.carbs}g · F ${x.fat}g · Fiber ${x.fiber}g</small></div><button class="danger" onclick="deleteFood(${x.id})">×</button></div>`).join(''):''}).join(''):'<div class="empty">No food added today.</div>'}
 function deleteFood(id){db.foods=db.foods.filter(x=>x.id!==id);save()}
 function addWater(ml){db.waters.push({id:Date.now(),date:today(),ml,time:new Date().toLocaleTimeString()});save()}
 function undoWater(){const i=db.waters.map(x=>x.date).lastIndexOf(today());if(i>=0)db.waters.splice(i,1);save()}
@@ -339,11 +468,45 @@ function startReminders(){if(reminderTimer)clearInterval(reminderTimer);if(!('No
 function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SK_FIT_PRO_backup_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.goals||!Array.isArray(x.foods)||!Array.isArray(x.workouts))throw 0;db={...structuredClone(defaults),...x};save();alert('Backup restored')}catch(err){alert('Invalid backup file')}};r.readAsText(f)}
 function clearToday(){if(!confirm("Delete today's food, workout and water records? Weight history and targets will remain."))return;db.foods=db.foods.filter(x=>x.date!==today());db.workouts=db.workouts.filter(x=>x.date!==today());db.waters=db.waters.filter(x=>x.date!==today());save()}
-function renderAll(){renderHome();renderWorkout();renderDiet();renderWater();renderProgress()}
+function renderAll(){renderHome();renderWorkout();renderDiet();renderWater();renderProgress();renderRecipes()}
 ['wDate','fDate','bDate'].forEach(id=>document.getElementById(id).value=today());
 renderAll();
 searchLocalFoods();
 renderExerciseLibrary();
+renderBody();
+renderRecipes();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
+(()=>{
+ const host=document.getElementById('anatomy3d'); if(!host)return;
+ const status=document.getElementById('bodyAngle');
+ const scene=new THREE.Scene(); scene.background=new THREE.Color(0x17191f);
+ const camera=new THREE.PerspectiveCamera(34,1,.01,100); camera.position.set(0,1.0,3.1);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.setSize(host.clientWidth,host.clientHeight); host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x45404a,2.0));
+ const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(2,3,4);scene.add(key);
+ const rim=new THREE.DirectionalLight(0xff7777,1.1);rim.position.set(-3,1,-3);scene.add(rim);
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.minDistance=1.2;controls.maxDistance=5;controls.target.set(0,.9,0);controls.enablePan=false;
+ let root=null,layer='superficial muscles',selected=null;const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ const loader=new GLTFLoader();
+ function setStatus(t){if(status)status.textContent=t}
+ function classify(n){n=n.toLowerCase();if(/pector|chest/.test(n))return 'Chest';if(/deltoid/.test(n))return 'Shoulders';if(/biceps|brachialis|brachioradialis|forearm|pronator|supinator|wrist flexor|wrist extensor/.test(n))return 'Biceps';if(/triceps/.test(n))return 'Triceps';if(/rectus abdominis|oblique|transversus abdominis|abdominal/.test(n))return 'Core';if(/quadriceps|vastus|rectus femoris|hamstring|glute|gastrocnemius|soleus|tibialis|adductor|sartorius|calf/.test(n))return 'Legs';if(/trapezius|latissimus|rhomboid|erector spinae|multifidus|teres|serratus|rotator|infraspinatus|supraspinatus|subscapularis|levator scapulae/.test(n))return 'Back';return 'Back'}
+ function showMuscle(mesh){const d=mesh.userData||{};const n=d._anatomyName||d.name||mesh.name||'Muscle';const group=classify(n);selected=mesh;setStatus(n+' · '+group);if(window.selectMuscle){window.selectMuscle(group==='Core'?'Abs':group==='Legs'?'Quadriceps':group==='Back'?'Lats':group);const box=document.getElementById('muscleDetail');if(box){const h=box.querySelector('h3');if(h)h.textContent=n;const note=box.querySelector('.note');if(note)note.textContent='Selected anatomical structure · Exercise category: '+group;}}}
+ function visibility(){if(!root)return;root.traverse(o=>{if(!o.isMesh)return;const d=o.userData||{};const l=d._anatomyLayer||d.layer||'';o.visible=layer==='all'?true:(l===layer);});setStatus('3D anatomy · '+(layer==='all'?'All layers':layer==='deep muscles'?'Deep muscles':'Outer muscles'))}
+ loader.load('https://cdn.jsdelivr.net/gh/Charleeh/ecorche@main/model/ecorche.glb',g=>{
+  root=g.scene;scene.add(root);const box=new THREE.Box3().setFromObject(root);const center=box.getCenter(new THREE.Vector3());root.position.sub(center);const size=box.getSize(new THREE.Vector3());const height=Math.max(size.y,1);root.scale.multiplyScalar(1.75/height);root.position.y=-.02;
+  const inherit=(node,meta={})=>{const d=node.userData||{};const next={layer:d.layer||meta.layer||'',name:d.name||meta.name||node.name||''};if(node.isMesh){node.userData._anatomyLayer=next.layer;node.userData._anatomyName=next.name;node.frustumCulled=true;if(node.material){node.material.side=THREE.DoubleSide;node.material.needsUpdate=true;}}node.children.forEach(ch=>inherit(ch,next));};inherit(root);visibility();camera.position.set(0,.9,3.0);controls.target.set(0,0,0);controls.update();
+ },undefined,e=>{console.error(e);setStatus('3D model load नहीं हुआ · Internet connection जाँचें और फिर खोलें');host.insertAdjacentHTML('beforeend','<div class="anatomy-loading">3D model load करने के लिए internet जरूरी है।</div>')});
+ renderer.domElement.addEventListener('pointerup',e=>{if(!root)return;const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObject(root,true).filter(h=>h.object.isMesh&&h.object.visible&&(h.object.userData?._anatomyLayer||'').includes('muscles'));if(hits.length)showMuscle(hits[0].object)});
+ window.anatomyLayer=v=>{layer=v;visibility()};window.anatomyView=v=>{if(v==='front'){camera.position.set(0,.9,3)}else if(v==='back'){camera.position.set(0,.9,-3)}else{camera.position.set(3,.9,0)}controls.target.set(0,0,0);controls.update()};
+ const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};new ResizeObserver(resize).observe(host);
+ const tick=()=>{requestAnimationFrame(tick);controls.update();renderer.render(scene,camera)};tick();
+})();
+</script>
+
 </body></html>
