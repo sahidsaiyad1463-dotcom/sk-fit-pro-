@@ -22,3 +22,23 @@ Upload the CONTENTS of this folder to the GitHub repository root and replace fil
 
 
 Version 4.1 Real 3D anatomy: uses the Écorché GLB model by Charleeh, licensed CC BY-SA 4.0. The 3D model is streamed from jsDelivr on first load, so internet is required. Drag to rotate, pinch to zoom, tap a muscle mesh, and switch superficial/deep/all layers. Educational use only, not medical advice.
+
+
+VERSION 4.2 UPDATE
+- Fixed Three.js module resolution using an import map (the controls/loaders import the bare 'three' module).
+- Added 10 distinct exercise variations to each selectable group: Chest, Back, Shoulders, Biceps, Triceps, Legs and Core. Existing exercises are retained.
+- Recipe cards now request dish-specific food imagery by recipe name/search phrase instead of reusing broad generic food photos. Image search requires an internet connection.
+- Service worker cache version updated to v4-2.
+
+IMPORTANT 3D MODEL NOTE
+The anatomical GLB is still hosted remotely on jsDelivr and requires internet on first load. This package corrects the browser module-resolution problem that can prevent the 3D viewer from starting. Actual loading speed also depends on the phone, browser, network and CDN availability.
+
+
+VERSION 4.2 UPDATE
+- Fixed Three.js module resolution using an import map (the controls/loaders import the bare 'three' module).
+- Added 10 distinct exercise variations to each selectable group: Chest, Back, Shoulders, Biceps, Triceps, Legs and Core. Existing exercises are retained.
+- Recipe cards now request dish-specific food imagery by recipe name/search phrase instead of reusing broad generic food photos. Image search requires an internet connection.
+- Service worker cache version updated to v4-2.
+
+IMPORTANT 3D MODEL NOTE
+The anatomical GLB is still hosted remotely on jsDelivr and requires internet on first load. This package corrects the browser module-resolution problem that can prevent the 3D viewer from starting. Actual loading speed also depends on the phone, browser, network and CDN availability.
