@@ -1,4 +1,4 @@
-const CACHE='sk-fit-pro-v5-1';
+const CACHE='sk-fit-pro-v5-2-plus';
 const CORE=['./','./index.html','./v5.2-update.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./assets/recipes/recipe-01.jpg','./assets/recipes/recipe-02.jpg','./assets/recipes/recipe-03.jpg','./assets/recipes/recipe-04.jpg','./assets/recipes/recipe-05.jpg','./assets/recipes/recipe-06.jpg','./assets/recipes/recipe-07.jpg','./assets/recipes/recipe-08.jpg','./assets/recipes/recipe-09.jpg','./assets/recipes/recipe-10.jpg','./assets/recipes/recipe-11.jpg','./assets/recipes/recipe-12.jpg']; 
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
