@@ -44,7 +44,13 @@ function addExerciseVideoLinks(){
   if(add)add.insertAdjacentElement('beforebegin',link);else card.appendChild(link);
  });
 }
-function init(){buildFoodUI();buildPlanner();
+function init(){
+document.querySelectorAll('#about .pill').forEach(x=>{
+if(/VERSION/i.test(x.textContent))
+x.textContent='VERSION 5.2 · SMART FOOD + DIET + EXERCISE VIDEOS';
+});
+buildFoodUI();
+buildPlanner();
  const attach=()=>{const host=$('v51exercises');if(!host)return;addExerciseVideoLinks();new MutationObserver(addExerciseVideoLinks).observe(host,{childList:true,subtree:true});};
  if($('v51exercises'))attach();else{const mo=new MutationObserver(()=>{if($('v51exercises')){mo.disconnect();attach();}});mo.observe(document.body,{childList:true,subtree:true});}
 }
