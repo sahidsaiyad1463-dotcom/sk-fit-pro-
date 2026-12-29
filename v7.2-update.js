@@ -217,10 +217,13 @@ async function loadProfile(user) {
   .eq('id',user.id)
   .single();
 
- if(error || !data) {
+if(error || !data) {
+  console.error('Profile Load Error:', error);
   await sb.auth.signOut();
-  throw new Error('User profile not found.');
- }
+  throw new Error(
+    'Profile Load Error: ' + (error?.message || 'Profile record missing')
+  );
+}
 
  if(data.status !== 'active') {
   await sb.auth.signOut();
