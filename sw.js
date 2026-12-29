@@ -1,5 +1,4 @@
-const CACHE='sk-fit-pro-v7-1-1';
-
+const CACHE='sk-fit-pro-v7-2-0';
 const CORE=[
  './',
  './index.html',
