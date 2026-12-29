@@ -136,6 +136,6 @@ function cleanDailyScreens(){
  hideBlock($('foodList')?.closest('.card'));
  hideBlock($('waterList')?.closest('.card'));
 }
-function init(){mountLibrary();mountCalendar();cleanDailyScreens();watch();document.querySelectorAll('#about .pill').forEach(x=>{if(/VERSION/i.test(x.textContent))x.textContent='VERSION 6.0 · WORKOUT CALENDAR + MUSCLE LIBRARY + DIET EDITOR'});}
+function init(){mountLibrary();mountCalendar();cleanDailyScreens();watch();document.querySelectorAll('#about .pill').forEach(x=>{if(/VERSION/i.test(x.textContent))x.textContent='VERSION 7.1 · WORKOUT CALENDAR + MUSCLE LIBRARY + DIET EDITOR'});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,450));else setTimeout(init,450);
 })();
