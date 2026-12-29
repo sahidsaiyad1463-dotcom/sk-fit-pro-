@@ -213,7 +213,7 @@ async function login() {
 
 async function loadProfile(user) {
  const {data,error} = await sb.from('profiles')
-  .select('id,role,status')
+  .select('id,full_name,role,status')
   .eq('id',user.id)
   .single();
 
@@ -271,9 +271,8 @@ function showAdminDashboard() {
    </div>
 
    <p style="color:#aaa">
-    Welcome, ${safe(currentProfile.full_name || currentProfile.email)}
+    Welcome, ${safe(currentProfile.full_name || currentUser.email)}
    </p>
-
    <div class="vcard">
     <h3>Create New User</h3>
     <label>Full Name</label>
@@ -374,7 +373,7 @@ async function refreshAdmin() {
 
  try {
   const {data:profiles,error:pError} = await sb.from('profiles')
-   .select('id,email,full_name,role,status,created_at')
+   .select('id,full_name,role,status,created_at,last_seen_at')
    .order('created_at',{ascending:false});
 
   if(pError) throw pError;
@@ -403,8 +402,8 @@ async function refreshAdmin() {
    const last = events.find(e => e.user_id === u.id);
 
    return `<div style="border-top:1px solid #444;padding:10px 0">
-    <b>${safe(u.full_name || u.email)}</b><br>
-    <small>${safe(u.email)} · ${safe(u.role)} · ${safe(u.status)}</small><br>
+    <b>${safe(u.full_name || 'Unnamed User')}</b><br>
+<small>${safe(u.role)} · ${safe(u.status)}</small><br>
     <small>Last activity: ${
      last ? safe(new Date(last.created_at).toLocaleString()) : 'No activity'
     }</small><br>
