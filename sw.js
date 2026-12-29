@@ -9,6 +9,7 @@ const CORE=[
  './v6-update.js',
  './v7-update.js',
  './v7.1-update.js',
+ './v7.2-update.js',
  './manifest.webmanifest',
  './icon-192.png',
  './icon-512.png'
