@@ -213,7 +213,7 @@ async function login() {
 
 async function loadProfile(user) {
  const {data,error} = await sb.from('profiles')
-  .select('id,email,full_name,role,status')
+  .select('id,role,status')
   .eq('id',user.id)
   .single();
 
