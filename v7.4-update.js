@@ -64,6 +64,16 @@ function updateVersion(){
   }
  });
 }
-function boot(){style();attach();updateVersion();const host=document.getElementById(HOST_ID);if(host){new MutationObserver(()=>attach()).observe(host,{childList:true,subtree:true});}const about=document.getElementById('about');if(about)new MutationObserver(()=>updateVersion()).observe(about,{childList:true,subtree:true,characterData:true});}
+function boot(){
+ style();
+ attach();
+ updateVersion();
+ if(document.body){
+  new MutationObserver(()=>attach()).observe(document.body,{
+   childList:true,
+   subtree:true
+  });
+ }
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
