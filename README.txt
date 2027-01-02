@@ -1,17 +1,15 @@
-SK FIT PRO — Version 4.3
+SK FIT PRO V7.5 UPDATE PACKAGE
 
-Included:
-- Athletic human anatomy viewer using Open Anatomy 3D male model (CC BY 4.0), with skin overlay and named muscle meshes.
-- 360-degree orbit, front/back/side views, fit-to-square framing, zoom-in-only range, muscle callout leader line and exercise link.
-- Existing exercise library retained; each major group has at least 10 varied exercises (different angles/equipment/movement patterns).
-- Full-day diet planner: Weight Loss, Maintenance, Weight Gain, Cutting and Lean Gaining; calorie input; Home Food, High Protein, and Oats+Whey styles; meal-wise macros; ingredients and cooking steps; water guide; add-to-diary.
-- 12 local recipe photos generated specifically for the matching recipe cards; no random image-search photos.
-- Existing local app storage key skfitpro_v1 retained.
+Files in this package:
+1) v7.4-update.js  -> REPLACE the existing v7.4-update.js in the repository root.
+2) v7.5-update.js  -> ADD this new file to the repository root.
+3) sw.js           -> REPLACE the existing sw.js in the repository root.
 
-IMPORTANT
-- The 3D GLB is loaded from jsDelivr, with unpkg fallback, so the first model download requires internet. Browser cache may help later loads. This package has not been tested on the user's phone; verify actual model rendering after deployment.
-- Diet macros, water guidance and recipes are estimates, not medical nutrition prescriptions. Calories should be set based on individual maintenance needs; whey is optional.
-- Open Anatomy 3D model attribution: Open Anatomy 3D (Mervin R07), models CC BY 4.0, adapted from BodyParts3D (DBCLS), Human Reference Atlas (HuBMAP), and MakeHuman (CC0). https://github.com/MervinR07/open-anatomy-3d
-- The model is for education and visualization, not diagnosis.
+No index.html edit is required. The existing index.html already loads v7.4-update.js;
+that file is now a small loader for v7.5-update.js.
 
-Upload all extracted files and folders to the root of the existing GitHub Pages repository, replacing same-name files. Keep your existing app installed; do not clear browser storage. Export a data backup before updates as a precaution.
+Important:
+- Keep all three files together in the repository root (same level as index.html).
+- Do not delete any existing V5/V6/V7.1/V7.2/V7.3 files.
+- The package does not change Supabase settings or authentication files.
+- Nutrition figures are estimates, not laboratory values. Check food labels and actual portions.
